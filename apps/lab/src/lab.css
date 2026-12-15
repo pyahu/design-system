@@ -19,8 +19,7 @@ p {
   margin: 0;
 }
 body {
-  background: var(--py-page);
-  color: var(--py-text);
+  min-height: 100vh;
   font: 400 1rem/1.5 var(--py-sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -117,7 +116,7 @@ header nav a[aria-current]::after {
   inset: auto 0 -1px;
   height: 3px;
   border-radius: 4px;
-  background: var(--py-highlight);
+  background: var(--py-indicator);
 }
 .tools {
   margin-left: auto;
@@ -425,24 +424,110 @@ form {
   border-radius: var(--py-corner);
   cursor: pointer;
 }
-.theme-preview {
+
+.appearance {
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.appearance-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.appearance-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  font-size: 0.875rem;
+  gap: 8px;
+}
+.appearance-footer .actions {
+  margin: 0 0 0 auto;
+  gap: 0;
+}
+.appearance-footer .py-copy {
+  position: relative;
+  font-size: 0.8125rem;
+}
+.appearance-footer .py-copy [role="status"]:not(:empty) {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  padding: 4px 8px;
+  background: var(--py-panel);
+  border-radius: 6px;
+  border: 1px solid var(--py-line);
+}
+.theme-preview {
   gap: 10px;
+  font-size: 0.8125rem;
+  border-radius: var(--py-radius-panel);
+  padding: 12px;
+  border: 1px solid var(--py-line);
 }
-.preview-fill,
-.preview-text {
+.preview-label {
+  font-weight: 500;
+  line-height: 1.2;
+}
+.preview-panel {
+  border: 1px solid var(--py-line);
+  background: var(--py-panel);
   border-radius: var(--py-corner);
-  padding: 8px 12px;
-  font-weight: 600;
+  display: grid;
+  grid-template-columns: 1fr 30%;
+  gap: 6px 12px;
+  align-items: center;
+  padding: 12px;
 }
-.preview-fill {
+.preview-panel span {
+  height: 4px;
+  background: var(--py-text);
+  border-radius: 4px;
+  width: 75%;
+}
+.preview-panel span + span {
+  grid-row: 2;
+  width: 100%;
+  background: var(--py-muted);
+  opacity: 0.55;
+}
+.preview-panel i {
   background: var(--py-action);
-  color: var(--py-on-action);
+  grid-column: 2;
+  grid-row: 1/3;
+  height: 18px;
+  border-radius: min(4px, var(--py-corner));
 }
-.preview-text {
-  background: var(--py-tint);
-  color: var(--py-highlight);
+@media (max-width: 440px) {
+  .appearance-pair {
+    gap: 8px;
+  }
+  .appearance-footer .py-button {
+    padding-inline: 8px;
+    font-size: 0.875rem;
+  }
+  .appearance-pair .py-field {
+    font-size: 0.875rem;
+  }
+  .appearance-pair .py-control {
+    padding-inline-start: 8px;
+    font-size: 0.875rem;
+  }
+  .preview-panel {
+    padding: 9px;
+    gap: 5px;
+  }
+  .theme-preview {
+    padding: 8px;
+  }
+}
+@media (max-width: 365px) {
+  .appearance-pair:has(.py-field) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .appearance-footer .py-button {
+    padding-inline: 6px;
+  }
 }
 .console-view {
   padding-top: 38px;
@@ -486,7 +571,7 @@ form {
 }
 .metrics svg,
 .resources svg {
-  color: var(--py-highlight);
+  color: var(--py-indicator);
 }
 .metrics strong {
   display: block;

@@ -118,7 +118,7 @@
   box-shadow: 0 24px 80px #0003;
 }
 .py-dialog::backdrop {
-  background: #010610a8;
+  background: rgb(0 0 0 / 65%);
   backdrop-filter: blur(4px);
 }
 .py-dialog > h2 {
@@ -130,4 +130,42 @@
   .py-control {
     font-size: 1rem;
   }
+}
+
+/* Keep the browser's picker and keyboard behaviour. Only single-line
+   selects need the inset chevron. */
+@media (forced-colors: none) {
+  [dir="rtl" i] {
+    --py-chevron-side: left;
+  }
+  [dir="ltr" i] {
+    --py-chevron-side: right;
+  }
+  select.py-control:not([multiple]):is(:not([size]), [size="0"], [size="1"]) {
+    appearance: none;
+    cursor: pointer;
+    padding-inline-end: 40px;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6' fill='none' stroke='%23838383' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size: 16px 16px;
+    background-repeat: no-repeat;
+    background-position: var(--py-chevron-side, right) 12px center;
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+}
+.py-chevron {
+  width: 7px;
+  height: 7px;
+  margin: 0 2px 3px 4px;
+  transform: rotate(45deg);
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+}
+.py-canvas {
+  background-color: var(--py-page);
+  background-image: var(--py-page-image);
+  background-repeat: no-repeat;
+  color: var(--py-text);
 }

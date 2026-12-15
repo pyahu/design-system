@@ -317,7 +317,7 @@ textarea.py-control {
 .py-progress progress {
   width: 100%;
   height: 8px;
-  accent-color: var(--py-highlight);
+  accent-color: var(--py-indicator);
   border: 0;
   border-radius: 12px;
   overflow: hidden;
@@ -327,11 +327,11 @@ textarea.py-control {
   background: var(--py-line);
 }
 .py-progress progress::-webkit-progress-value {
-  background: var(--py-highlight);
+  background: var(--py-indicator);
   border-radius: 12px;
 }
 .py-progress progress::-moz-progress-bar {
-  background: var(--py-highlight);
+  background: var(--py-indicator);
 }
 .py-skeleton {
   display: block;

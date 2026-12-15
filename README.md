@@ -60,20 +60,25 @@ Set attributes on the same element. Use the smallest scope that covers all affec
 
 ### Use your own brand color
 
-Choose **Appearance → Accent color → Custom** in UI Lab. Enter a six-digit hex color and select **Copy CSS**. Load the result after the shared CSS. Put `class="my-app" data-py-theme="dark"` on your app container. You can rename the class in both places. **Apply** saves the preview in this browser.
+In **Appearance**, choose **Red** for a black canvas in dark mode and a white canvas in light mode. To use another color, select **Custom** and enter a six-digit hex value. **Background** lets you pair any accent with **Black & white** or a **Brand gradient** tinted by the accent. The previews show both modes. **Apply** saves your choices locally. Escape discards the preview.
 
-To set a brand at runtime, use the same generator in any JavaScript application.
+Use **Copy CSS** to export the palette and background. Load the result after the shared CSS and put `class="my-app" data-py-theme="dark"` on your container. Set radius and density separately with the attributes above.
+
+### Set a theme at runtime
+
+Use `createTheme(color, background)` with `"neutral"` for black and white or `"gradient"` for tinted surfaces. Apply the `py-canvas` class to paint the page.
 
 ```js
-import { createAccent } from "@pyahu/tokens/theme";
+import { createTheme } from "@pyahu/tokens/theme";
 
 const root = document.querySelector(".my-app");
-for (const [key, value] of Object.entries(createAccent("#6c2dd4"))) {
+root.classList.add("py-canvas");
+for (const [key, value] of Object.entries(createTheme("#6c2dd4", "neutral"))) {
   root.style.setProperty(key, value);
 }
 ```
 
-The original color fills primary actions. The generator chooses black or white button text and separate highlights for light and dark surfaces. Status colors remain independent. Check contrast and focus again if you change the background or panel tokens. Fonts and logos belong to the application.
+Use `createAccent(color)` when the host already defines its own surfaces. Both helpers preserve the primary fill and calculate contrasting text, focus and indicator colors. Status colors remain independent. Check contrast and focus again if you change the background or panel tokens. Fonts and logos belong to the application.
 
 ## Adopt in an existing app
 

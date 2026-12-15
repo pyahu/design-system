@@ -44,6 +44,7 @@
   }
 }
 [data-py-theme] {
+  --py-indicator: var(--py-highlight);
   --py-tint: color-mix(in srgb, var(--py-highlight) 9%, transparent);
   --py-subtle: color-mix(in srgb, var(--py-text) 4%, var(--py-panel));
   --py-info: light-dark(#075d78, #71d4fb);
@@ -54,4 +55,13 @@
 [data-py-theme][data-py-density="compact"] {
   --py-control-height: 36px;
   --py-cell-padding: 10px;
+}
+
+[data-py-theme] {
+  --py-gradient: radial-gradient(
+    ellipse 85% 440px at 85% 0%,
+    color-mix(in srgb, var(--py-action) 8%, transparent),
+    transparent
+  );
+  --py-page-image: var(--py-gradient);
 }

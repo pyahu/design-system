@@ -314,3 +314,112 @@ test("menu, tooltip, popover and commands work without a mouse", async ({
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Resources" })).toBeVisible();
 });
+
+test("single selects reserve space for the chevron and keep native keyboard controls", async ({
+  page,
+}) => {
+  await page.goto("/#console");
+  const field = page.getByLabel("Environment");
+  await expect(field).toHaveCSS("padding-inline-end", "40px");
+  await expect(field).toHaveCSS("background-position", /100% - 12px/);
+  await expect(field).toHaveCSS("background-image", /svg/);
+  await field.focus();
+  await page.keyboard.press("s");
+  await expect(field).toHaveValue("Staging");
+  await field.evaluate((el) => el.setAttribute("dir", "rtl"));
+  await expect(field).toHaveCSS("background-position", "12px 50%");
+  await field.evaluate((el) => el.setAttribute("multiple", ""));
+  await expect(field).toHaveCSS("background-image", "none");
+  await field.evaluate((el) => el.removeAttribute("multiple"));
+  await page.emulateMedia({ forcedColors: "active" });
+  await expect(field).toHaveCSS("appearance", "auto");
+});
+
+test("red preset previews neutral surfaces, can be cancelled and persists across modes", async ({
+  page,
+}) => {
+  await page.goto("/#console");
+  const appearance = page.getByRole("button", { name: "Appearance" });
+  const body = page.locator("body");
+  await appearance.click();
+  await page.getByLabel("Accent color").selectOption("red");
+  await expect(page.getByLabel("Background")).toHaveValue("neutral");
+  await expect(body).toHaveCSS("background-color", "rgb(0, 0, 0)");
+  await expect(page.getByRole("dialog")).toHaveCSS(
+    "background-color",
+    "rgb(18, 18, 18)",
+  );
+  await expect(page.locator('.theme-preview[data-py-theme="light"]')).toHaveCSS(
+    "background-color",
+    "rgb(255, 255, 255)",
+  );
+  await checkAccessibility(page);
+  await page.keyboard.press("Escape");
+  await expect(body).toHaveCSS("background-color", "rgb(4, 8, 14)");
+  await appearance.click();
+  await page.getByLabel("Accent color").selectOption("red");
+  await page.getByRole("button", { name: "Apply" }).click();
+  await page.reload();
+  await expect(body).toHaveCSS("background-image", "none");
+  await expect(body).toHaveCSS("background-color", "rgb(0, 0, 0)");
+  await expect(page.locator(".metrics svg").first()).toHaveCSS(
+    "color",
+    "rgb(238, 28, 39)",
+  );
+  await checkAccessibility(page);
+  await page.getByRole("button", { name: "Switch to light theme" }).click();
+  await expect(body).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(page.getByLabel("Environment")).toHaveCSS(
+    "background-color",
+    "rgb(255, 255, 255)",
+  );
+  await checkAccessibility(page);
+});
+
+test("custom gradients change with the brand and export as a complete theme", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.getByRole("button", { name: "Appearance" }).click();
+  await page.getByLabel("Accent color").selectOption("custom");
+  const color = page.getByLabel("Brand color");
+  await color.fill("#d06000");
+  const body = page.locator("body");
+  await expect(body).toHaveCSS("background-image", /radial-gradient/);
+  const gradient = await body.evaluate(
+    (el) => getComputedStyle(el).backgroundImage,
+  );
+  await color.fill("#009966");
+  await expect(body).not.toHaveCSS("background-image", gradient);
+  expect(
+    await page
+      .getByRole("dialog")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
+  await page.getByLabel("Background").selectOption("neutral");
+  await expect(body).toHaveCSS("background-image", "none");
+  await page.getByRole("button", { name: "Copy CSS" }).click();
+  await expect(page.getByRole("dialog")).toContainText("Copied");
+  const css = await page.evaluate(() => navigator.clipboard.readText());
+  await page.keyboard.press("Escape");
+  await page.addStyleTag({ content: css });
+  await page.evaluate(() => {
+    const area = document.createElement("section");
+    area.className = "my-app";
+    area.dataset.pyTheme = "dark";
+    area.innerHTML =
+      '<select class="py-control" aria-label="Example"><option>Example</option></select>';
+    document.body.append(area);
+  });
+  const exported = page.locator(".my-app");
+  await expect(exported).toHaveCSS("background-image", "none");
+  await expect(exported).toHaveCSS("background-color", "rgb(0, 0, 0)");
+  await expect(exported.locator("select")).toHaveCSS(
+    "background-color",
+    "rgb(18, 18, 18)",
+  );
+  await exported.evaluate((el) => (el.dataset.pyTheme = "light"));
+  await expect(exported).toHaveCSS("background-color", "rgb(255, 255, 255)");
+});

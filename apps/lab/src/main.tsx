@@ -3,9 +3,14 @@ import { createRoot } from "react-dom/client";
 import { SlidersHorizontal, Sun, Moon } from "lucide-react";
 import { Button } from "@pyahu/react";
 import { Projects, examples } from "./projects";
-import { Appearance, defaults } from "./appearance";
+import {
+  Appearance,
+  defaults,
+  themeTokens,
+  type Preferences,
+} from "./appearance";
 import { ConsoleDemo } from "./console";
-import { createAccent } from "@pyahu/tokens/theme";
+
 import { Components } from "./components";
 import "@pyahu/css/styles.css";
 import "./lab.css";
@@ -41,8 +46,8 @@ function App() {
     defaults,
   );
   const prefs = { ...defaults, ...stored };
-  const { theme, accent, radius, density, color } = prefs;
-  const [appearance, setAppearance] = useState(false);
+  const [draft, setDraft] = useState<Preferences>();
+  const { theme, accent, radius, density, color, background } = draft ?? prefs;
   const [route, setRoute] = useState(location.hash);
   const consoleView = route.startsWith("#console");
   useEffect(() => {
@@ -58,13 +63,20 @@ function App() {
       pyDensity: density,
     });
     const root = document.documentElement;
-    const custom = accent === "custom" && /^#[a-f0-9]{6}$/i.test(color);
-    const tokens = createAccent(custom ? color : defaults.color);
-    for (const [name, value] of Object.entries(tokens)) {
-      if (custom) root.style.setProperty(name, value);
-      else root.style.removeProperty(name);
-    }
-  }, [theme, accent, radius, density, color]);
+    const tokens = themeTokens({
+      theme,
+      accent,
+      radius,
+      density,
+      color,
+      background,
+    });
+    for (const [name, value] of Object.entries(tokens))
+      root.style.setProperty(name, value);
+    return () => {
+      for (const name of Object.keys(tokens)) root.style.removeProperty(name);
+    };
+  }, [theme, accent, radius, density, color, background]);
   const dark = prefs.theme === "dark";
   const nextTheme = dark ? "light" : "dark";
   return (
@@ -103,7 +115,7 @@ function App() {
             <Button
               variant="ghost"
               aria-label="Appearance"
-              onClick={() => setAppearance(true)}
+              onClick={() => setDraft(prefs)}
             >
               <SlidersHorizontal />
               <span>Appearance</span>
@@ -132,14 +144,15 @@ function App() {
           <Projects projects={projects} onChange={saveProjects} />
         )}
       </main>
-      {appearance && (
+      {draft && (
         <Appearance
-          prefs={prefs}
+          draft={draft}
+          setDraft={setDraft}
           onApply={(next) => {
             savePrefs(next);
-            setAppearance(false);
+            setDraft(undefined);
           }}
-          onDismiss={() => setAppearance(false)}
+          onDismiss={() => setDraft(undefined)}
         />
       )}
     </>

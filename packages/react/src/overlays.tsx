@@ -112,7 +112,7 @@ export function DropdownMenu({
           }
         }}
       >
-        {label} <span aria-hidden="true">⌄</span>
+        {label} <span className="py-chevron" aria-hidden="true" />
       </Button>
       <div
         ref={menu}

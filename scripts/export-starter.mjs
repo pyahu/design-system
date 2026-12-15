@@ -1,4 +1,6 @@
 // Self-contained starter styles. Only ship the tokens and selectors used by the public template.
+import { createHash } from "node:crypto";
+import process from "node:process";
 import postcss from "postcss";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -59,4 +61,16 @@ for (const selector of [
 ])
   assert(output.includes(selector));
 mkdirSync("dist", { recursive: true });
-writeFileSync("dist/pyahu.css", output);
+const hash = createHash("sha256").update(output).digest("hex");
+const file = "/* SHA-256 " + hash + " */\n" + output;
+writeFileSync("dist/pyahu.css", file);
+if (process.argv[2] === "--check") {
+  const target =
+    process.argv[3] ??
+    "../initializer/templates/nextjs/frontends/web/src/app/pyahu.css";
+  assert(
+    readFileSync(target, "utf8") === file,
+    "Starter differs from " + target,
+  );
+  globalThis.console.log("Starter matches SHA-256", hash);
+}

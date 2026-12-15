@@ -1,0 +1,45 @@
+@import "./brand.css";
+
+[data-py-theme="dark"] {
+  color-scheme: dark;
+  --py-page: var(--py-background);
+  --py-panel: var(--py-surface);
+  --py-text: var(--py-cloud);
+  --py-muted: #a1b2c9;
+  --py-line: #213046;
+  --py-outline: #60738c;
+  --py-highlight: var(--py-accent);
+  --py-positive: #63e1ba;
+  --py-warning: #fac47d;
+  --py-danger: #ff9eaa;
+}
+[data-py-theme="light"] {
+  color-scheme: light;
+  --py-page: var(--py-cloud);
+  --py-panel: white;
+  --py-text: var(--py-night);
+  --py-muted: var(--py-slate);
+  --py-line: #dce2ed;
+  --py-outline: #808da1;
+  --py-highlight: var(--py-blue);
+  --py-positive: #00634c;
+  --py-warning: #884700;
+  --py-danger: #b42238;
+}
+[data-py-theme] {
+  --py-action: var(--py-blue);
+  --py-on-action: white;
+  --py-corner: var(--py-radius-control);
+}
+[data-py-theme][data-py-accent="teal"] {
+  --py-action: #007362;
+  --py-highlight: light-dark(#006857, #5bdfc3);
+}
+[data-py-theme][data-py-radius="square"] {
+  --py-corner: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-py-theme] {
+    --py-duration: 0ms;
+  }
+}

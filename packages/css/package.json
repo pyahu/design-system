@@ -1,0 +1,11 @@
+{
+  "name": "@pyahu/css",
+  "private": true,
+  "version": "0.1.0",
+  "exports": {
+    "./styles.css": "./styles.css"
+  },
+  "dependencies": {
+    "@pyahu/tokens": "0.1.0"
+  }
+}

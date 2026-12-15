@@ -1,0 +1,35 @@
+{
+  "name": "pyahu-design-system",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @pyahu/lab",
+    "build": "npm run build -w @pyahu/react && npm run build -w @pyahu/lab",
+    "lint": "eslint . --max-warnings 0 && tsc -p tsconfig.check.json && prettier --check .",
+    "format": "prettier --write .",
+    "test": "playwright test",
+    "verify": "npm run lint && npm test",
+    "sync:brand": "node scripts/sync-brand.mjs",
+    "pretest": "npm run build",
+    "predev": "npm run build -w @pyahu/react"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0"
+  }
+}

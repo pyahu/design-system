@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["node"], "noEmit": true },
+  "include": ["tests", "playwright.config.ts", "apps/lab/vite.config.ts"]
+}

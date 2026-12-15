@@ -1,0 +1,128 @@
+@import "@pyahu/tokens/tokens.css";
+
+.py-button,
+.py-control,
+.py-field,
+.py-badge,
+.py-dialog {
+  box-sizing: border-box;
+  font: 500 0.9375rem/1.45 var(--py-sans);
+  color: var(--py-text);
+}
+.py-button,
+.py-control {
+  border: 1px solid var(--py-outline);
+  background: var(--py-panel);
+  border-radius: var(--py-corner);
+  padding: var(--py-space-2) var(--py-space-3);
+  min-height: 42px;
+}
+.py-button:focus-visible,
+.py-control:focus-visible {
+  outline: 2px solid var(--py-highlight);
+  outline-offset: 3px;
+}
+.py-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--py-space-2);
+  cursor: pointer;
+  font-weight: 600;
+  padding-inline: var(--py-space-4);
+}
+.py-button--primary {
+  transition: background-color var(--py-duration);
+  background: var(--py-action);
+  border-color: transparent;
+  color: var(--py-on-action);
+}
+.py-button--ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.py-button:enabled:hover {
+  background: color-mix(in srgb, var(--py-text) 8%, var(--py-panel));
+}
+.py-button--primary:enabled:hover {
+  background: color-mix(in srgb, black 12%, var(--py-action));
+}
+.py-button:disabled,
+.py-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.py-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+.py-control {
+  width: 100%;
+  font-weight: 400;
+  min-width: 0;
+}
+.py-control::placeholder {
+  color: var(--py-muted);
+  opacity: 1;
+}
+.py-control[aria-invalid="true"] {
+  border-color: var(--py-danger);
+}
+.py-hint,
+.py-error {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--py-muted);
+}
+.py-error {
+  color: var(--py-danger);
+}
+.py-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 100px;
+  padding: 4px 10px;
+  color: var(--py-muted);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+.py-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.py-badge--positive {
+  color: var(--py-positive);
+}
+.py-badge--warning {
+  color: var(--py-warning);
+}
+.py-dialog {
+  width: min(440px, 100% - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: var(--py-space-5);
+  background: var(--py-panel);
+  border: 1px solid var(--py-line);
+  border-radius: var(--py-radius-panel);
+  box-shadow: 0 24px 80px #0003;
+}
+.py-dialog::backdrop {
+  background: #010610a8;
+  backdrop-filter: blur(4px);
+}
+.py-dialog > h2 {
+  font-size: 1.375rem;
+  letter-spacing: -0.03em;
+  margin: 0 0 var(--py-space-5);
+}
+@media (pointer: coarse) {
+  .py-control {
+    font-size: 1rem;
+  }
+}

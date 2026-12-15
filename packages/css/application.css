@@ -55,8 +55,8 @@
   gap: var(--py-space-6);
 }
 .py-sidebar {
-  border-right: 1px solid var(--py-line);
-  padding-right: var(--py-space-5);
+  border-inline-end: 1px solid var(--py-line);
+  padding-inline-end: var(--py-space-5);
 }
 .py-sidebar,
 .py-content {
@@ -95,7 +95,7 @@
 }
 .py-breadcrumbs [aria-hidden] {
   color: var(--py-muted);
-  margin-left: 6px;
+  margin-inline-start: 6px;
 }
 .py-avatar {
   display: inline-grid;
@@ -257,7 +257,7 @@ textarea.py-control {
 }
 .py-table {
   width: 100%;
-  text-align: left;
+  text-align: start;
   border-spacing: 0;
   font-size: 0.875rem;
 }

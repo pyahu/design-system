@@ -159,6 +159,7 @@ for (const theme of ["dark", "light"]) {
           .getByRole("button", { name: "Switch to light theme" })
           .click();
       for (const key of [
+        "combobox",
         "charts",
         "calendar",
         "form",

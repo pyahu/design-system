@@ -95,9 +95,10 @@ export function Projects({
           <p>Create and manage projects in this browser.</p>
         </div>
         <Button
-          onClick={() =>
-            setEditing({ id: 0, name: "", description: "", status: "Draft" })
-          }
+          onClick={(e) => {
+            e.currentTarget.focus();
+            setEditing({ id: 0, name: "", description: "", status: "Draft" });
+          }}
         >
           <Plus />
           New project
@@ -154,7 +155,10 @@ export function Projects({
                 <Button
                   aria-label={"Edit " + p.name}
                   variant="ghost"
-                  onClick={() => setEditing(p)}
+                  onClick={(e) => {
+                    e.currentTarget.focus();
+                    setEditing(p);
+                  }}
                 >
                   <Pencil />
                   Edit

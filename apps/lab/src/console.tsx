@@ -305,7 +305,10 @@ function AppTable({
           <Button
             variant="ghost"
             aria-label={"Inspect " + row.original.name}
-            onClick={() => setSelected(row.original)}
+            onClick={(e) => {
+              e.currentTarget.focus();
+              setSelected(row.original);
+            }}
           >
             <ChevronRight />
           </Button>

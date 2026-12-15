@@ -22,35 +22,24 @@ import "./lab.css";
 const ConsoleDemo = lazy(() => import("./console"));
 const Components = lazy(() => import("./catalog"));
 
-function useLocal<T>(key: string, initial: T) {
-  const [value, setValue] = useState<T>(() => {
-    try {
-      return JSON.parse(localStorage.getItem(key) ?? "null") ?? initial;
-    } catch {
-      return initial;
-    }
-  });
-  const [failed, setFailed] = useState(false);
-  function save(next: T) {
-    setValue(next);
-    try {
-      localStorage.setItem(key, JSON.stringify(next));
-      setFailed(false);
-    } catch {
-      setFailed(true);
-    }
-  }
-  return [value, save, failed] as const;
-}
+import {
+  PageFocus,
+  ViewBoundary,
+  validProjects,
+  validPreferences,
+  useLocal,
+} from "./recovery";
 
 function App() {
   const [projects, saveProjects, projectError] = useLocal(
     "pyahu.lab.projects.v1",
     examples,
+    validProjects,
   );
-  const [stored, savePrefs, prefError] = useLocal(
+  const [stored, savePrefs, prefError] = useLocal<Partial<Preferences>>(
     "pyahu.lab.preferences.v1",
     defaults,
+    validPreferences,
   );
   const prefs = { ...defaults, ...stored };
   const [draft, setDraft] = useState<Preferences>();
@@ -90,6 +79,12 @@ function App() {
   const nextTheme = dark ? "light" : "dark";
   return (
     <>
+      <button
+        className="skip"
+        onClick={() => document.getElementById("main")?.focus()}
+      >
+        Skip to content
+      </button>
       <header>
         <div className="container">
           <a className="logo" href="#projects">
@@ -122,7 +117,10 @@ function App() {
             <Button
               variant="ghost"
               aria-label="Appearance"
-              onClick={() => setDraft(prefs)}
+              onClick={(e) => {
+                e.currentTarget.focus();
+                setDraft(prefs);
+              }}
             >
               <SlidersHorizontal />
               <span>Appearance</span>
@@ -137,21 +135,39 @@ function App() {
           </div>
         </div>
       </header>
-      <main className={consoleView ? "container console-view" : "container"}>
+      <main
+        id="main"
+        tabIndex={-1}
+        className={consoleView ? "container console-view" : "container"}
+      >
         {(projectError || prefError) && (
           <p role="alert">
-            Browser storage unavailable. Changes will be lost on reload.
+            Saved data is unreadable or storage is unavailable. Changes stay in
+            this tab.
+            {projectError && (
+              <Button onClick={() => saveProjects(projects, true)}>
+                Replace saved projects with this list
+              </Button>
+            )}
+            {prefError && (
+              <Button onClick={() => savePrefs(prefs, true)}>
+                Replace saved preferences
+              </Button>
+            )}
           </p>
         )}
-        <Suspense fallback={<p role="status">Loading…</p>}>
-          {consoleView ? (
-            <ConsoleDemo route={route} />
-          ) : componentView ? (
-            <Components route={route} />
-          ) : (
-            <Projects projects={projects} onChange={saveProjects} />
-          )}
-        </Suspense>
+        <ViewBoundary route={route}>
+          <Suspense fallback={<p role="status">Loading…</p>}>
+            {consoleView ? (
+              <ConsoleDemo route={route} />
+            ) : componentView ? (
+              <Components route={route} />
+            ) : (
+              <Projects projects={projects} onChange={saveProjects} />
+            )}
+            <PageFocus route={route} />
+          </Suspense>
+        </ViewBoundary>
       </main>
       {draft && (
         <Appearance

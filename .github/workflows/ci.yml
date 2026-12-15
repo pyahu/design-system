@@ -16,5 +16,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --only-shell chromium
+      - run: npx playwright install --with-deps chromium webkit firefox
       - run: npm run verify
+      - run: npx playwright test --browser=webkit
+      - run: npx playwright test --browser=firefox tests/adoption.spec.ts tests/integrations.spec.ts

@@ -12,10 +12,14 @@ function classes(...values: (string | undefined)[]) {
 }
 
 type ButtonProps = ComponentProps<"button"> & {
+  pendingLabel?: string;
   variant?: "primary" | "secondary" | "ghost" | "danger";
 };
 export function Button({
   variant = "primary",
+  pendingLabel,
+  children,
+  onClick,
   type = "button",
   className,
   ...props
@@ -25,7 +29,12 @@ export function Button({
       type={type}
       className={classes("py-button", "py-button--" + variant, className)}
       {...props}
-    />
+      aria-busy={pendingLabel ? true : props["aria-busy"]}
+      aria-disabled={pendingLabel ? true : props["aria-disabled"]}
+      onClick={pendingLabel ? (e) => e.preventDefault() : onClick}
+    >
+      {pendingLabel || children}
+    </button>
   );
 }
 

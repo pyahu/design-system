@@ -180,7 +180,9 @@ test("custom accent can be validated, copied, persisted and removed without chan
   page,
   context,
 }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  if (context.browser()?.browserType().name() === "chromium")
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  else await mockClipboard(page);
   const button = page.getByRole("button", { name: "New project" });
   const badge = page.locator(".py-badge--positive").first();
   const successColor = await badge.evaluate((el) => getComputedStyle(el).color);
@@ -253,7 +255,9 @@ test("exported CSS scopes plain HTML controls and preserves sibling theme", asyn
   page,
   context,
 }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  if (context.browser()?.browserType().name() === "chromium")
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  else await mockClipboard(page);
   await page.getByRole("button", { name: "Appearance" }).click();
   await page.getByLabel("Accent color").selectOption("custom");
   await page.getByLabel("Brand color").fill("#6c2dd4");
@@ -394,7 +398,9 @@ test("custom gradients change with the brand and export as a complete theme", as
   page,
   context,
 }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  if (context.browser()?.browserType().name() === "chromium")
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  else await mockClipboard(page);
   await page.setViewportSize({ width: 320, height: 680 });
   await page.getByRole("button", { name: "Appearance" }).click();
   await page.getByLabel("Accent color").selectOption("custom");
@@ -480,3 +486,17 @@ test("command palette follows the active keyboard option", async ({ page }) => {
     page.getByRole("heading", { name: "Applications" }),
   ).toBeVisible();
 });
+
+async function mockClipboard(page: Page) {
+  await page.evaluate(() => {
+    let text = "";
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        readText: async () => text,
+        writeText: async (s: string) => {
+          text = s;
+        },
+      },
+    });
+  });
+}

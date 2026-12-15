@@ -1,3 +1,4 @@
+import { Reference } from "../reference";
 import { lazy, Suspense } from "react";
 import {
   ChartNoAxesCombined,
@@ -8,6 +9,7 @@ import {
   GripVertical,
   SquarePen,
   ChevronLeft,
+  ListFilter,
 } from "lucide-react";
 import { Card } from "@pyahu/react";
 import "@pyahu/css/integrations.css";
@@ -15,7 +17,18 @@ import "./examples.css";
 
 const examples = [
   {
+    id: "combobox",
+    label: "Combobox",
+    icon: ListFilter,
+    library: "Base UI",
+    view: lazy(() => import("./combobox")),
+    guide:
+      "Search long lists. Use arrows and Enter to select, Escape to close and Backspace to remove the last choice. Supply translated labels for removing items.",
+  },
+  {
     id: "charts",
+    guide:
+      "Keep units in the series label and provide a table for exact values. Use the arrow keys to inspect points.",
     label: "Charts",
     icon: ChartNoAxesCombined,
     library: "Recharts",
@@ -23,6 +36,8 @@ const examples = [
   },
   {
     id: "calendar",
+    guide:
+      "Use the arrow keys to move and Enter to select. Pass locale and weekStartsOn for your audience.",
     label: "Calendar",
     icon: CalendarDays,
     library: "React DayPicker",
@@ -30,6 +45,8 @@ const examples = [
   },
   {
     id: "form",
+    guide:
+      "Keep field values after a failed submit. Try taken@example.com to see a simulated server error.",
     label: "Forms",
     icon: TextCursorInput,
     library: "React Hook Form + Zod",
@@ -37,6 +54,8 @@ const examples = [
   },
   {
     id: "virtual",
+    guide:
+      "Use stable keys and a meaningful list label. Tab to the list and scroll with Page Down.",
     label: "Virtual list",
     icon: Rows3,
     library: "TanStack Virtual",
@@ -44,6 +63,8 @@ const examples = [
   },
   {
     id: "notifications",
+    guide:
+      "Provide an alternative way to undo important actions after a toast expires.",
     label: "Notifications",
     icon: Bell,
     library: "Sonner",
@@ -51,6 +72,8 @@ const examples = [
   },
   {
     id: "sortable",
+    guide:
+      "Use Space to pick up, arrows to move and Escape to cancel. Keep the move buttons for touch users.",
     label: "Drag and drop",
     icon: GripVertical,
     library: "dnd kit",
@@ -58,26 +81,40 @@ const examples = [
   },
   {
     id: "editor",
+    guide:
+      "Keep the draft as JSON. Use a new key to reset the editor when switching documents.",
     label: "Text editor",
     icon: SquarePen,
     library: "Tiptap",
     view: lazy(() => import("./editor")),
   },
 ];
-export function Examples({ route }: { route: string }) {
+export function Examples({
+  route,
+  query = "",
+}: {
+  route: string;
+  query?: string;
+}) {
   const active = examples.find((item) => route === "#components/" + item.id);
   const links = (
     <nav className="examples-nav" aria-label="Integrations">
-      {examples.map(({ id, icon: Icon, label }) => (
-        <a
-          key={id}
-          href={"#components/" + id}
-          aria-current={active?.id === id ? "page" : undefined}
-        >
-          <Icon aria-hidden="true" />
-          {label}
-        </a>
-      ))}
+      {examples
+        .filter((x) =>
+          (x.label + " " + x.library + " " + x.guide)
+            .toLowerCase()
+            .includes(query),
+        )
+        .map(({ id, icon: Icon, label }) => (
+          <a
+            key={id}
+            href={"#components/" + id}
+            aria-current={active?.id === id ? "page" : undefined}
+          >
+            <Icon aria-hidden="true" />
+            {label}
+          </a>
+        ))}
     </nav>
   );
   if (!active) return links;
@@ -100,6 +137,12 @@ export function Examples({ route }: { route: string }) {
             <View />
           </Suspense>
         </Card>
+        <Reference
+          key={"ref-" + active.id}
+          module={active.id}
+          example
+          guide={active.guide}
+        />
         <div className="example-import">
           <code>@pyahu/react/{active.id}</code>
         </div>

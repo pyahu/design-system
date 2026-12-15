@@ -201,3 +201,46 @@
   overflow: auto;
   font: 400 0.8125rem/1.6 var(--py-mono);
 }
+[data-example="combobox"] div:not([hidden]):has(> .py-field),
+[data-example="combobox"] [lang] {
+  display: grid;
+  gap: 18px;
+}
+.py-control[type="file"]::file-selector-button {
+  font: inherit;
+  color: var(--py-highlight);
+  border: 0;
+  background: var(--py-tint);
+  border-radius: var(--py-corner);
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.reference {
+  margin-top: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.reference summary {
+  cursor: pointer;
+  color: var(--py-highlight);
+  padding-block: 10px;
+  font-weight: 500;
+}
+.reference pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 400 0.82rem/1.6 var(--py-mono);
+  background: var(--py-subtle);
+  border-radius: var(--py-corner);
+  padding: 14px;
+  max-height: 24rem;
+  overflow: auto;
+}
+.reference p {
+  line-height: 1.55;
+  color: var(--py-muted);
+}
+.example-content,
+.example-content .py-card {
+  min-width: 0;
+}

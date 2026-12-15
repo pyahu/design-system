@@ -7,7 +7,17 @@
     "./theme": {
       "types": "./theme.d.ts",
       "import": "./theme.js"
-    }
+    },
+    "./pyahu.tokens.json": "./dist/pyahu.tokens.json"
   },
-  "type": "module"
+  "type": "module",
+  "files": [
+    "*.css",
+    "theme.js",
+    "theme.d.ts",
+    "dist"
+  ],
+  "scripts": {
+    "prepack": "cd ../.. && npm run export:tokens"
+  }
 }

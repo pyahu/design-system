@@ -11,7 +11,8 @@ export default function FormDemo() {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useZodForm(schema, { defaultValues: { email: "", role: "Viewer" } });
   return (
     <>
@@ -24,13 +25,24 @@ export default function FormDemo() {
       <form
         onChange={() => setPreview("")}
         noValidate
-        onSubmit={handleSubmit(({ email, role }) =>
-          setPreview(email + " · " + role),
-        )}
+        onSubmit={handleSubmit(async ({ email, role }) => {
+          if (isSubmitting) return;
+          await new Promise((resolve) => setTimeout(resolve, 450));
+          if (email.toLowerCase() === "taken@example.com") {
+            setError(
+              "email",
+              { message: "This address is already a member." },
+              { shouldFocus: true },
+            );
+            return;
+          }
+          setPreview(email + " · " + role);
+        })}
       >
         <TextField
           label="Email address"
           type="email"
+          readOnly={isSubmitting}
           placeholder="name@example.com"
           required
           {...register("email")}
@@ -38,6 +50,7 @@ export default function FormDemo() {
         />
         <Select
           label="Project role"
+          disabled={isSubmitting}
           {...register("role")}
           error={errors.role?.message}
         >
@@ -45,9 +58,15 @@ export default function FormDemo() {
           <option>Editor</option>
         </Select>
         <div className="example-buttons">
-          <Button type="submit">Preview invitation</Button>
+          <Button
+            type="submit"
+            pendingLabel={isSubmitting ? "Checking…" : undefined}
+          >
+            Preview invitation
+          </Button>
           <Button
             variant="ghost"
+            disabled={isSubmitting}
             onClick={() => {
               reset();
               setPreview("");

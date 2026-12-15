@@ -129,3 +129,21 @@ Verification runs lint, type checks, formatting checks, a production build and C
 ## Refresh Pyahu brand assets
 
 The checked-in assets are sufficient for development and CI. Maintainers with a local copy of the brand folder can run `npm run sync:brand -- /path/to/brand` to refresh the generated palette, spacing, typography, logos and font licenses. Review the diff and run verification before committing.
+
+## Share a private build
+
+Run `npm run verify` on Node 24 or newer. The consumer test packs the three workspaces, installs them outside the repository and checks every export with TypeScript and Vite. Its [Next.js directory](tests/consumer/app/page.jsx) demonstrates server pagination, search, details and an independent theme. It uses synthetic data. Port 4198 must be free during this test.
+
+To try the same build locally, run `npm pack -w @pyahu/tokens -w @pyahu/css -w @pyahu/react` and install the three archives together in a React 19 app. Keep the packages private. Treat the exported paths, documented props, classes and semantic tokens as the compatibility surface. During 0.x, announce breaking changes in a minor release with a migration example. Use patch versions for compatible fixes. Test an upgrade in a second application before marking a component stable.
+
+## Explore and extend
+
+Search **Components** by task or library. Expand **Usage and API** for declarations. **Code and API** on each integration loads its running TSX example and declarations on demand. Rebuild the React workspace after changing props to refresh the declarations.
+
+- Use the native Select for a short list. For search and multiple values use [Combobox](packages/react/src/combobox.tsx) from `@pyahu/react/combobox`, powered by [Base UI](https://base-ui.com/react/components/combobox). [Filter an export](apps/lab/src/examples/combobox.tsx) also shows translated labels, right-to-left input, a native file field and review before submission. The application owns the upload and its validation.
+- Pass `pendingLabel` to Button while a request runs and guard submission in the form. [Preview an invitation](apps/lab/src/examples/form.tsx) keeps values after a simulated server rejection.
+- Supply stable tab IDs and control `value` with `onValueChange` for deep links. Set `keepMounted={false}` for panels that should reset on exit.
+- `npm run export:tokens` writes DTCG primitives to `packages/tokens/dist/pyahu.tokens.json`. Import the JSON in compatible design tools. CSS and the theme helper own context-dependent values.
+- `npm run export:starter` generates `dist/pyahu.css` for the public Initializer. Copy that file to its `templates/nextjs/frontends/web/src/app/` directory, then run the generator tests and check a fresh archive. Only the standalone starter CSS belongs in the template.
+
+CI also exercises WebKit and selected Firefox flows. Clipboard integration runs natively on Chromium. Other engines use a test clipboard. Review the [visual reference](tests/visual/controls.png) before updating it. Check keyboard navigation, zoom and screen reader feedback with real users before adoption.

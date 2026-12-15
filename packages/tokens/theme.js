@@ -45,7 +45,7 @@ export function createAccent(color) {
       "light-dark(" +
       foreground(rgb, false, 0.16) +
       ", " +
-      foreground(rgb, true, 0.18) +
+      foreground(rgb, true, 0.189) +
       ")",
   };
 }

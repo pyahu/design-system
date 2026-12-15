@@ -22,6 +22,13 @@ test("brand fill, button text and both highlight colors remain legible across th
           "#" + [r, g, b].map((n) => n.toString(16).padStart(2, "0")).join("");
         const tokens = createAccent(source);
         const [light, dark] = tokens["--py-highlight"].match(/#[a-f0-9]{6}/g)!;
+        const [lightBar, darkBar] =
+          tokens["--py-indicator"].match(/#[a-f0-9]{6}/g)!;
+        if (
+          contrast(lightBar, "#e0e0e0") < 3 ||
+          contrast(darkBar, "#303030") < 3
+        )
+          throw Error(source + " failed progress contrast");
         const ratios = [
           contrast(source, tokens["--py-on-action"]),
           contrast(light, "#f5f7fa"),

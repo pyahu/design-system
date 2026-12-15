@@ -232,3 +232,81 @@
     padding-inline: 9px;
   }
 }
+.py-combo,
+.py-chip,
+.py-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.py-chips:empty {
+  display: none;
+}
+.py-combo input,
+.py-combo button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.py-combo input {
+  flex: 1;
+  min-width: 5ch;
+  width: 6ch;
+  outline: none;
+}
+.py-combo button {
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  min-width: 24px;
+  min-height: 24px;
+}
+.py-combo:focus-within {
+  outline: 2px solid var(--py-highlight);
+  outline-offset: 3px;
+}
+.py-chip {
+  padding-inline: 8px 2px;
+  background: var(--py-tint);
+  border-radius: var(--py-corner);
+  overflow-wrap: anywhere;
+}
+.py-combo-position {
+  width: var(--anchor-width);
+  z-index: 5;
+}
+.py-options {
+  color: var(--py-text);
+  background: var(--py-panel);
+  font: 500 0.9375rem/1.5 var(--py-sans);
+  border: 1px solid var(--py-outline);
+  border-radius: var(--py-corner);
+  padding: 6px;
+  max-height: min(18rem, var(--available-height));
+  overflow: auto;
+  box-shadow: 0 10px 24px #0002;
+}
+.py-options [role="option"] {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 9px 10px;
+  overflow-wrap: anywhere;
+  border-radius: var(--py-corner);
+}
+.py-options [data-highlighted] {
+  background: var(--py-tint);
+  outline: 1px solid var(--py-highlight);
+  outline-offset: -1px;
+}
+
+.py-chips {
+  min-width: 0;
+  flex: 1;
+}
+.py-chip {
+  max-width: 100%;
+}

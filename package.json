@@ -10,14 +10,17 @@
   },
   "scripts": {
     "dev": "npm run dev -w @pyahu/lab",
-    "build": "npm run build -w @pyahu/react && npm run build -w @pyahu/lab",
+    "build": "npm run export:tokens && npm run export:starter && npm run build -w @pyahu/react && npm run build -w @pyahu/lab",
     "lint": "eslint . --max-warnings 0 && tsc -p tsconfig.check.json && prettier --check .",
     "format": "prettier --write .",
     "test": "playwright test",
-    "verify": "npm run lint && npm test",
+    "verify": "npm run lint && npm test && npm run test:consumer",
     "sync:brand": "node scripts/sync-brand.mjs",
     "pretest": "npm run build",
-    "predev": "npm run build -w @pyahu/react"
+    "predev": "npm run build -w @pyahu/react",
+    "test:consumer": "node scripts/test-consumer.mjs",
+    "export:starter": "node scripts/export-starter.mjs",
+    "export:tokens": "node scripts/export-tokens.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -28,6 +31,7 @@
     "@types/react-dom": "^19.2.0",
     "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
+    "postcss": "8.5.35",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0"

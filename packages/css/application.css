@@ -1,0 +1,499 @@
+.py-card,
+.py-shell,
+.py-table,
+.py-page-header,
+.py-navigation,
+.py-breadcrumbs,
+.py-tabs,
+.py-values,
+.py-state,
+.py-notice,
+.py-choice,
+.py-radio,
+.py-progress,
+.py-pagination,
+.py-copy,
+.py-avatar {
+  box-sizing: border-box;
+  font: 400 0.9375rem/1.5 var(--py-sans);
+  color: var(--py-text);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.py-card {
+  padding: var(--py-space-5);
+  background: var(--py-panel);
+  border-radius: var(--py-radius-panel);
+  border: 1px solid var(--py-line);
+}
+.py-page-header,
+.py-actions,
+.py-pagination,
+.py-breadcrumbs,
+.py-copy {
+  display: flex;
+  align-items: center;
+  gap: var(--py-space-3);
+  flex-wrap: wrap;
+}
+.py-page-header {
+  justify-content: space-between;
+  margin-bottom: var(--py-space-5);
+}
+.py-page-header h1 {
+  font: 600 clamp(1.75rem, 3vw, 2.1rem)/1.2 var(--py-sans);
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+.py-description {
+  margin-top: 6px;
+  color: var(--py-muted);
+}
+.py-shell {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: var(--py-space-6);
+}
+.py-sidebar {
+  border-right: 1px solid var(--py-line);
+  padding-right: var(--py-space-5);
+}
+.py-sidebar,
+.py-content {
+  min-width: 0;
+}
+.py-navigation {
+  display: grid;
+  gap: 4px;
+}
+.py-navigation a,
+.py-breadcrumbs a,
+.py-tabs [role="tab"] {
+  color: var(--py-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+.py-navigation a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--py-corner);
+}
+.py-navigation a:hover,
+.py-breadcrumbs a:hover,
+.py-tabs [role="tab"]:hover {
+  color: var(--py-text);
+}
+.py-navigation a[aria-current] {
+  background: var(--py-tint);
+  color: var(--py-highlight);
+}
+.py-breadcrumbs {
+  font-size: 0.875rem;
+  gap: 8px;
+}
+.py-breadcrumbs [aria-hidden] {
+  color: var(--py-muted);
+  margin-left: 6px;
+}
+.py-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: var(--py-tint);
+  color: var(--py-highlight);
+  border-radius: 50%;
+  font-weight: 600;
+  overflow: hidden;
+}
+.py-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.py-separator {
+  border: 0;
+  border-bottom: 1px solid var(--py-line);
+  margin: var(--py-space-4) 0;
+}
+.py-tabs [role="tablist"] {
+  display: flex;
+  gap: 20px;
+  overflow: auto;
+  border-bottom: 1px solid var(--py-line);
+}
+.py-tabs [role="tab"] {
+  background: transparent;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  white-space: nowrap;
+  padding: 10px 2px;
+  border-bottom: 2px solid transparent;
+}
+.py-tabs [role="tab"][aria-selected="true"] {
+  border-color: currentColor;
+  color: var(--py-highlight);
+}
+.py-tabs [role="tabpanel"] {
+  padding-top: var(--py-space-4);
+}
+.py-actions {
+  justify-content: flex-end;
+  margin-top: var(--py-space-5);
+}
+.py-button.py-button--danger {
+  background: var(--py-critical);
+  color: white;
+  border-color: transparent;
+}
+.py-button.py-button--danger:enabled:hover {
+  background: color-mix(in srgb, var(--py-critical) 85%, black);
+}
+.py-badge.py-badge--danger,
+.py-tone-danger {
+  color: var(--py-danger);
+}
+.py-badge.py-badge--info,
+.py-tone-info {
+  color: var(--py-info);
+}
+.py-tone-positive {
+  color: var(--py-positive);
+}
+.py-tone-warning {
+  color: var(--py-warning);
+}
+.py-dialog.py-dialog--end {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+}
+textarea.py-control {
+  resize: vertical;
+  min-height: 84px;
+}
+.py-radio {
+  padding: 0;
+  border: none;
+  margin: 0;
+}
+.py-radio legend {
+  padding: 0;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.py-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 34px;
+}
+.py-choice input {
+  flex: none;
+  accent-color: var(--py-action);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: inherit;
+}
+.py-choice:has(:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.py-choice input[role="switch"] {
+  appearance: none;
+  box-sizing: border-box;
+  border: 1px solid var(--py-outline);
+  border-radius: 14px;
+  width: 38px;
+  height: 22px;
+  padding: 3px;
+  background: var(--py-panel);
+}
+.py-choice input[role="switch"]::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--py-muted);
+  transition: transform var(--py-duration);
+}
+.py-choice input[role="switch"]:checked {
+  background: var(--py-action);
+}
+.py-choice input[role="switch"]:checked::before {
+  transform: translateX(16px);
+  background: var(--py-on-action);
+}
+.py-choice input[role="switch"]:checked:dir(rtl)::before {
+  transform: translateX(-16px);
+}
+.py-navigation a:focus-visible,
+.py-breadcrumbs a:focus-visible,
+.py-tabs :focus-visible,
+.py-choice input:focus-visible,
+.py-table-wrap:focus-visible {
+  outline: 2px solid var(--py-highlight);
+  outline-offset: 2px;
+}
+.py-tabs [role="tab"]:focus-visible,
+.py-table-wrap:focus-visible {
+  outline-offset: -2px;
+}
+.py-table-wrap {
+  overflow: auto;
+  max-width: 100%;
+}
+.py-table {
+  width: 100%;
+  text-align: left;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+.py-table caption {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.py-table :is(td, th) {
+  border-top: 1px solid var(--py-line);
+  padding: var(--py-cell-padding) var(--py-space-4);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.py-table thead th {
+  background: var(--py-subtle);
+  font-size: 0.8125rem;
+  color: var(--py-muted);
+  font-weight: 500;
+}
+.py-table tbody th {
+  font-weight: 500;
+}
+.py-table tbody tr:hover {
+  background: var(--py-subtle);
+}
+.py-pagination {
+  justify-content: flex-end;
+  font-size: 0.875rem;
+  color: var(--py-muted);
+  gap: 6px;
+}
+.py-pagination button {
+  padding-inline: 10px;
+  font-size: inherit;
+}
+.py-values {
+  margin: 0;
+}
+.py-values > div {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px;
+  padding: 10px 0;
+}
+.py-values dt {
+  color: var(--py-muted);
+}
+.py-values dd {
+  margin: 0;
+}
+.py-progress {
+  display: grid;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+.py-progress progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--py-highlight);
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--py-line);
+}
+.py-progress progress::-webkit-progress-bar {
+  background: var(--py-line);
+}
+.py-progress progress::-webkit-progress-value {
+  background: var(--py-highlight);
+  border-radius: 12px;
+}
+.py-progress progress::-moz-progress-bar {
+  background: var(--py-highlight);
+}
+.py-skeleton {
+  display: block;
+  width: 100%;
+  height: 14px;
+  background: var(--py-line);
+  border-radius: 6px;
+  margin-block: 12px;
+}
+.py-notice {
+  border-radius: var(--py-corner);
+  padding: 12px 16px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border-inline-start: 3px solid currentColor;
+}
+.py-state {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 32px 16px;
+}
+.py-state[data-state="error"] strong {
+  color: var(--py-danger);
+}
+.py-copy {
+  font-size: 0.875rem;
+}
+@media (max-width: 900px) {
+  .py-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .py-sidebar {
+    border: 0;
+    padding: 0;
+  }
+  .py-navigation {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .py-navigation a {
+    padding: 8px;
+    gap: 6px;
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 500px) {
+  .py-card {
+    padding: 16px;
+  }
+  .py-values > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+@media (forced-colors: active) {
+  .py-choice input[role="switch"]::before,
+  .py-choice input[role="switch"]:checked::before {
+    background: CanvasText;
+  }
+  .py-navigation a[aria-current] {
+    outline: 1px solid Highlight;
+  }
+}
+.py-popover,
+.py-tip [role="tooltip"] {
+  box-sizing: border-box;
+  font: 400 0.9375rem/1.5 var(--py-sans);
+  color: var(--py-text);
+  padding: 16px;
+  background: var(--py-panel);
+  border: 1px solid var(--py-outline);
+  border-radius: var(--py-corner);
+  box-shadow: 0 12px 40px #0003;
+  max-width: min(300px, 100vw - 32px);
+  overflow-wrap: anywhere;
+}
+@supports (position-area: bottom) {
+  .py-popover {
+    inset: auto;
+    margin: 8px;
+    position-area: bottom;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    position-visibility: anchors-visible;
+  }
+}
+.py-menu {
+  padding: 6px;
+  min-width: 170px;
+}
+.py-menu button,
+.py-tip button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+.py-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-radius: var(--py-corner);
+  padding: 8px 12px;
+}
+.py-menu button:is(:hover, :focus-visible) {
+  color: var(--py-highlight);
+  background: var(--py-tint);
+  outline: 0;
+}
+.py-menu button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.py-tip {
+  position: relative;
+  display: inline-block;
+}
+.py-tip button {
+  padding: 4px 0;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.py-tip [role="tooltip"] {
+  display: none;
+  position: absolute;
+  inset: auto auto 100% 0;
+  width: 190px;
+  padding: 10px;
+  font-size: 0.875rem;
+  z-index: 1;
+}
+.py-tip:is(:focus-within, :hover) [role="tooltip"]:not([hidden]) {
+  display: block;
+}
+.py-disclosure {
+  font: 400 0.9375rem/1.5 var(--py-sans);
+  color: var(--py-muted);
+}
+.py-disclosure summary {
+  color: var(--py-text);
+  cursor: pointer;
+  font-weight: 500;
+  padding-block: 6px;
+}
+.py-tip button:focus-visible,
+.py-disclosure summary:focus-visible {
+  outline: 2px solid var(--py-highlight);
+  outline-offset: 3px;
+}
+.py-commands {
+  display: grid;
+  max-height: 40vh;
+  overflow: auto;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 6px;
+}
+.py-commands .py-button {
+  justify-content: flex-start;
+}

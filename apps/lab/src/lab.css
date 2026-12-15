@@ -63,7 +63,7 @@ header {
 }
 header .container,
 .logo,
-nav,
+header nav,
 .tools,
 .intro,
 .row,
@@ -77,7 +77,7 @@ h1 {
 }
 header .container {
   min-height: 76px;
-  gap: 52px;
+  gap: 38px;
 }
 .logo {
   gap: 15px;
@@ -92,11 +92,11 @@ header .container {
   padding-left: 15px;
   border-left: 1px solid var(--py-outline);
 }
-nav {
+header nav {
   gap: 28px;
   align-self: stretch;
 }
-nav a {
+header nav a {
   display: flex;
   align-items: center;
   position: relative;
@@ -105,19 +105,19 @@ nav a {
   color: var(--py-muted);
   height: 100%;
 }
-nav a[aria-current],
-nav a:hover,
+header nav a[aria-current],
+header nav a:hover,
 .tools button:hover,
 .meta button:hover {
   color: var(--py-text);
 }
-nav a[aria-current]::after {
+header nav a[aria-current]::after {
   content: "";
   position: absolute;
   inset: auto 0 -1px;
   height: 3px;
   border-radius: 4px;
-  background: var(--py-action);
+  background: var(--py-highlight);
 }
 .tools {
   margin-left: auto;
@@ -197,7 +197,7 @@ h1 span {
 }
 .filters button[aria-pressed="true"] {
   color: var(--py-highlight);
-  background: color-mix(in srgb, var(--py-highlight) 12%, transparent);
+  background: var(--py-tint);
 }
 .grid,
 .catalog {
@@ -206,14 +206,9 @@ h1 span {
   gap: 20px;
 }
 .card {
-  min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 24px 24px 10px;
-  background: var(--py-panel);
-  border-radius: var(--py-radius-panel);
-  border: 1px solid var(--py-line);
-  overflow-wrap: anywhere;
+  padding-bottom: 10px;
   box-shadow: 0 2px 6px #00000004;
 }
 .tile {
@@ -230,7 +225,7 @@ h1 span {
   height: 25px;
 }
 .tile-0 {
-  color: light-dark(#1754ee, #7caaff);
+  color: var(--py-highlight);
 }
 .tile-1 {
   color: light-dark(#7442b5, #bc9aff);
@@ -297,7 +292,9 @@ form {
   margin-top: 8px;
   flex-wrap: wrap;
 }
-.catalog .card {
+.catalog .sample {
+  display: flex;
+  flex-direction: column;
   padding: 24px;
   gap: 20px;
 }
@@ -335,7 +332,7 @@ form {
     gap: 4px;
     padding-top: 12px;
   }
-  nav {
+  header nav {
     order: 3;
     flex-basis: 100%;
     height: 48px;
@@ -409,4 +406,277 @@ form {
   .actions .py-button {
     padding-inline: 10px;
   }
+}
+.color-control {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.color-control .py-field {
+  flex: 1;
+}
+.color-control input[type="color"] {
+  width: 60px;
+  height: var(--py-control-height);
+  margin-top: 28px;
+  background: var(--py-panel);
+  border: 1px solid var(--py-outline);
+  padding: 4px;
+  border-radius: var(--py-corner);
+  cursor: pointer;
+}
+.theme-preview {
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  gap: 10px;
+}
+.preview-fill,
+.preview-text {
+  border-radius: var(--py-corner);
+  padding: 8px 12px;
+  font-weight: 600;
+}
+.preview-fill {
+  background: var(--py-action);
+  color: var(--py-on-action);
+}
+.preview-text {
+  background: var(--py-tint);
+  color: var(--py-highlight);
+}
+.console-view {
+  padding-top: 38px;
+}
+.workspace,
+.service {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+.workspace {
+  margin-bottom: 26px;
+}
+.workspace small,
+.service small {
+  display: block;
+  color: var(--py-muted);
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+.console-view .py-breadcrumbs {
+  margin-bottom: 16px;
+}
+.metrics,
+.resources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.metrics .py-card {
+  padding: 16px 20px;
+}
+.metrics .py-card div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--py-muted);
+}
+.metrics svg,
+.resources svg {
+  color: var(--py-highlight);
+}
+.metrics strong {
+  display: block;
+  font-weight: 500;
+  line-height: 1.2;
+  font-size: 1.75rem;
+  margin-top: 8px;
+}
+.resources h2 {
+  font-size: 1.12rem;
+}
+.resources .row {
+  margin-bottom: 18px;
+}
+.directory.py-card {
+  padding: 0;
+  overflow: hidden;
+}
+.table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  font-size: 0.875rem;
+  color: var(--py-muted);
+}
+.table-heading .search {
+  max-width: 300px;
+  min-width: 0;
+}
+.table-heading span {
+  white-space: nowrap;
+}
+.sort {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: none;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.sort:focus-visible {
+  outline: 2px solid var(--py-highlight);
+}
+.service > span {
+  display: grid;
+  place-items: center;
+  background: var(--py-subtle);
+  color: var(--py-muted);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+.directory .py-progress {
+  min-width: 66px;
+  gap: 4px;
+  font-size: 0.8125rem;
+  font-family: var(--py-mono);
+}
+.directory progress {
+  height: 5px;
+}
+.directory .py-pagination {
+  border-top: 1px solid var(--py-line);
+  padding: 8px 12px;
+}
+.directory td:last-child {
+  width: 50px;
+}
+.directory .py-button {
+  padding-inline: 10px;
+}
+.detail > .py-badge {
+  margin-bottom: 16px;
+}
+@media (max-width: 900px) {
+  .console-view .py-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 14px;
+  }
+  .console-view .py-sidebar hr {
+    display: none;
+  }
+  .console-view .py-navigation {
+    grid-column: 1/-1;
+  }
+  .workspace {
+    margin: 0;
+  }
+  header .container {
+    gap: 20px;
+  }
+}
+@media (max-width: 740px) {
+  header .container {
+    gap: 4px;
+  }
+  header nav {
+    gap: 18px;
+  }
+  .console-view {
+    padding-top: 22px;
+  }
+  .metrics,
+  .resources {
+    gap: 8px;
+  }
+  .resources {
+    grid-template-columns: 1fr;
+  }
+  .metrics .py-card {
+    padding: 12px;
+  }
+  .metrics .py-card div {
+    font-size: 0.8125rem;
+  }
+  .metrics svg {
+    display: none;
+  }
+  .table-heading {
+    padding: 12px;
+    gap: 6px;
+  }
+  .console-view .py-navigation {
+    justify-content: space-between;
+  }
+  .console-view .py-navigation a {
+    font-size: 0.8125rem;
+    padding: 8px 5px;
+  }
+  .console-view .py-navigation svg,
+  .workspace .py-avatar {
+    display: none;
+  }
+  .console-view .py-page-header .py-badge {
+    display: none;
+  }
+  .directory .py-table :is(td, th) {
+    padding-inline: 8px;
+  }
+  .directory .py-table tr > :is(:nth-child(3), :nth-child(4), :nth-child(5)),
+  .service > span {
+    display: none;
+  }
+  .directory .py-table .py-button {
+    padding-inline: 6px;
+  }
+  .directory .py-table td:last-child {
+    width: 36px;
+  }
+  .directory .py-table .py-badge {
+    font-size: 0.75rem;
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 389px) {
+  header nav {
+    gap: 14px;
+  }
+  header nav a,
+  .console-view .py-navigation a {
+    font-size: 0.8125rem;
+  }
+  .console-view .py-navigation a {
+    padding-inline: 3px;
+  }
+  .metrics .py-card {
+    padding: 10px 6px;
+  }
+  .table-heading span {
+    display: none;
+  }
+}
+
+.example-link,
+.intro p a {
+  color: var(--py-highlight);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.catalog .py-separator {
+  width: 100%;
+  margin: 0;
+}
+.catalog .py-state {
+  padding: 10px 0;
+}
+.catalog .py-notice {
+  font-size: 0.875rem;
 }

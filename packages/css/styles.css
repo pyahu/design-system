@@ -1,4 +1,5 @@
 @import "@pyahu/tokens/tokens.css";
+@import "./application.css";
 
 .py-button,
 .py-control,
@@ -15,7 +16,8 @@
   background: var(--py-panel);
   border-radius: var(--py-corner);
   padding: var(--py-space-2) var(--py-space-3);
-  min-height: 42px;
+  min-height: var(--py-control-height);
+  padding-block: calc((var(--py-control-height) - 24px) / 2);
 }
 .py-button:focus-visible,
 .py-control:focus-visible {
@@ -32,7 +34,7 @@
   padding-inline: var(--py-space-4);
 }
 .py-button--primary {
-  transition: background-color var(--py-duration);
+  transition: box-shadow var(--py-duration);
   background: var(--py-action);
   border-color: transparent;
   color: var(--py-on-action);
@@ -45,7 +47,10 @@
   background: color-mix(in srgb, var(--py-text) 8%, var(--py-panel));
 }
 .py-button--primary:enabled:hover {
-  background: color-mix(in srgb, black 12%, var(--py-action));
+  background: var(--py-action);
+  box-shadow:
+    0 0 0 2px var(--py-panel),
+    0 0 0 3px var(--py-highlight);
 }
 .py-button:disabled,
 .py-control:disabled {

@@ -1,22 +1,14 @@
 import { StrictMode, useState, useEffect, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { SlidersHorizontal, Sun, Moon } from "lucide-react";
-import { Button, Dialog, Select } from "@pyahu/react";
+import { Button } from "@pyahu/react";
 import { Projects, examples } from "./projects";
+import { Appearance, defaults } from "./appearance";
+import { ConsoleDemo } from "./console";
+import { createAccent } from "@pyahu/tokens/theme";
 import { Components } from "./components";
 import "@pyahu/css/styles.css";
 import "./lab.css";
-
-type Preferences = {
-  theme: "light" | "dark";
-  accent: "blue" | "teal";
-  radius: "rounded" | "square";
-};
-const defaults: Preferences = {
-  theme: "dark",
-  accent: "blue",
-  radius: "rounded",
-};
 
 function useLocal<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(() => {
@@ -44,25 +36,35 @@ function App() {
     "pyahu.lab.projects.v1",
     examples,
   );
-  const [prefs, savePrefs, prefError] = useLocal(
+  const [stored, savePrefs, prefError] = useLocal(
     "pyahu.lab.preferences.v1",
     defaults,
   );
+  const prefs = { ...defaults, ...stored };
+  const { theme, accent, radius, density, color } = prefs;
   const [appearance, setAppearance] = useState(false);
-  const [catalog, setCatalog] = useState(location.hash === "#components");
+  const [route, setRoute] = useState(location.hash);
+  const consoleView = route.startsWith("#console");
   useEffect(() => {
-    const navigate = () => setCatalog(location.hash === "#components");
+    const navigate = () => setRoute(location.hash);
     window.addEventListener("hashchange", navigate);
     return () => window.removeEventListener("hashchange", navigate);
   }, []);
   useLayoutEffect(() => {
-    const { theme, accent, radius } = prefs;
     Object.assign(document.documentElement.dataset, {
       pyTheme: theme,
       pyAccent: accent,
       pyRadius: radius,
+      pyDensity: density,
     });
-  }, [prefs]);
+    const root = document.documentElement;
+    const custom = accent === "custom" && /^#[a-f0-9]{6}$/i.test(color);
+    const tokens = createAccent(custom ? color : defaults.color);
+    for (const [name, value] of Object.entries(tokens)) {
+      if (custom) root.style.setProperty(name, value);
+      else root.style.removeProperty(name);
+    }
+  }, [theme, accent, radius, density, color]);
   const dark = prefs.theme === "dark";
   const nextTheme = dark ? "light" : "dark";
   return (
@@ -79,10 +81,21 @@ function App() {
             <span>UI Lab</span>
           </a>
           <nav aria-label="Main">
-            <a aria-current={!catalog ? "page" : undefined} href="#projects">
+            <a
+              aria-current={
+                !consoleView && route !== "#components" ? "page" : undefined
+              }
+              href="#projects"
+            >
               Projects
             </a>
-            <a aria-current={catalog ? "page" : undefined} href="#components">
+            <a aria-current={consoleView ? "page" : undefined} href="#console">
+              Console
+            </a>
+            <a
+              aria-current={route === "#components" ? "page" : undefined}
+              href="#components"
+            >
               Components
             </a>
           </nav>
@@ -105,56 +118,29 @@ function App() {
           </div>
         </div>
       </header>
-      <main className="container">
+      <main className={consoleView ? "container console-view" : "container"}>
         {(projectError || prefError) && (
           <p role="alert">
             Browser storage unavailable. Changes will be lost on reload.
           </p>
         )}
-        {catalog ? (
+        {consoleView ? (
+          <ConsoleDemo route={route} />
+        ) : route === "#components" ? (
           <Components />
         ) : (
           <Projects projects={projects} onChange={saveProjects} />
         )}
       </main>
       {appearance && (
-        <Dialog title="Appearance" onDismiss={() => setAppearance(false)}>
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              const data = new FormData(event.currentTarget);
-              savePrefs({
-                ...prefs,
-                accent: data.get("accent") as Preferences["accent"],
-                radius: data.get("radius") as Preferences["radius"],
-              });
-              setAppearance(false);
-            }}
-          >
-            <Select
-              name="accent"
-              label="Accent color"
-              defaultValue={prefs.accent}
-            >
-              <option value="blue">Pyahu blue</option>
-              <option value="teal">Teal</option>
-            </Select>
-            <Select
-              name="radius"
-              label="Control corners"
-              defaultValue={prefs.radius}
-            >
-              <option value="rounded">Rounded</option>
-              <option value="square">Square</option>
-            </Select>
-            <div className="actions">
-              <Button variant="ghost" onClick={() => setAppearance(false)}>
-                Cancel
-              </Button>
-              <Button type="submit">Apply</Button>
-            </div>
-          </form>
-        </Dialog>
+        <Appearance
+          prefs={prefs}
+          onApply={(next) => {
+            savePrefs(next);
+            setAppearance(false);
+          }}
+          onDismiss={() => setAppearance(false)}
+        />
       )}
     </>
   );

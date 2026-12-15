@@ -43,3 +43,15 @@
     --py-duration: 0ms;
   }
 }
+[data-py-theme] {
+  --py-tint: color-mix(in srgb, var(--py-highlight) 9%, transparent);
+  --py-subtle: color-mix(in srgb, var(--py-text) 4%, var(--py-panel));
+  --py-info: light-dark(#075d78, #71d4fb);
+  --py-critical: light-dark(#a51932, #b51e39);
+  --py-control-height: 42px;
+  --py-cell-padding: 16px;
+}
+[data-py-theme][data-py-density="compact"] {
+  --py-control-height: 36px;
+  --py-cell-padding: 10px;
+}

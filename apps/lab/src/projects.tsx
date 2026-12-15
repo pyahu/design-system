@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { Badge, Button, Dialog, TextField, Select } from "@pyahu/react";
+import { Card, Badge, Button, Dialog, TextField, Select } from "@pyahu/react";
 import {
   Box,
   Orbit,
@@ -227,7 +227,7 @@ export function Projects({
           const index = (p.id - 1) % icons.length;
           const Icon = icons[index];
           return (
-            <article className="card" key={p.id}>
+            <Card as="article" className="card" key={p.id}>
               <div className="row">
                 <span className={"tile tile-" + index}>
                   <Icon />
@@ -247,7 +247,7 @@ export function Projects({
                   Edit
                 </Button>
               </div>
-            </article>
+            </Card>
           );
         })}
       </div>

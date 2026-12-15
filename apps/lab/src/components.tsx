@@ -1,25 +1,66 @@
 import { useState } from "react";
-import { Button, Badge, Dialog, Select, TextField } from "@pyahu/react";
+import {
+  Popover,
+  DropdownMenu,
+  Tooltip,
+  Disclosure,
+  CommandDialog,
+  Button,
+  Badge,
+  Dialog,
+  Select,
+  TextField,
+  Card,
+  Switch,
+  RadioGroup,
+  Checkbox,
+  ConfirmDialog,
+  DataState,
+  TextArea,
+  InlineNotice,
+  Separator,
+  CopyButton,
+  KeyValueList,
+  Progress,
+  Avatar,
+  Tabs,
+} from "@pyahu/react";
 
+const states = {
+  loading: "Loading records…",
+  empty: "No records yet",
+  error: "Could not load records",
+  denied: "Access required",
+  stale: "Showing saved records",
+  unknown: "Status unavailable",
+  unsupported: "Unsupported in this environment",
+};
 export function Components() {
+  const [command, setCommand] = useState(false);
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("New project");
   const [variant, setVariant] = useState<"primary" | "secondary" | "ghost">(
     "primary",
   );
   const caption = value.trim();
+  const [delivery, setDelivery] = useState("daily");
+  const [confirm, setConfirm] = useState(false);
+  const [draft, setDraft] = useState("Release notes");
+  const [discarded, setDiscarded] = useState(false);
+  const [state, setState] = useState<keyof typeof states>("loading");
   return (
     <>
       <div className="intro">
         <div>
           <h1>Components</h1>
           <p>
-            Try the controls used in Projects. Change the theme with Appearance.
+            Try these controls here or see them together in the{" "}
+            <a href="#console">Console</a>.
           </p>
         </div>
       </div>
       <div className="catalog">
-        <section className="card">
+        <Card className="sample">
           <h2>TextField &amp; Select</h2>
           <TextField
             label="Button label"
@@ -39,8 +80,8 @@ export function Components() {
               <option key={v}>{v}</option>
             ))}
           </Select>
-        </section>
-        <section className="card">
+        </Card>
+        <Card className="sample">
           <h2>Button &amp; Dialog</h2>
           <p>Use the button to open a dialog.</p>
           <div>
@@ -59,17 +100,205 @@ export function Components() {
               JSON.stringify(caption) +
               "}</Button>"}
           </code>
-        </section>
-        <section className="card">
+        </Card>
+        <Card className="sample">
           <h2>Badge</h2>
           <p>Use a short label to explain each status.</p>
           <div className="badges">
             <Badge tone="positive">Active</Badge>
             <Badge>Draft</Badge>
             <Badge tone="warning">Paused</Badge>
+            <Badge tone="info">Updating</Badge>
+            <Badge tone="danger">Failed</Badge>
           </div>
-        </section>
+        </Card>
+        <Card className="sample">
+          <h2>Choices</h2>
+          <Switch label="Enable notifications" defaultChecked />
+          <Checkbox label="Include activity summary" />
+          <RadioGroup
+            label="Digest frequency"
+            value={delivery}
+            onChange={setDelivery}
+            options={[
+              { value: "daily", label: "Daily" },
+              { value: "weekly", label: "Weekly" },
+            ]}
+          />
+        </Card>
+        <Card className="sample">
+          <h2>Confirm changes</h2>
+          <TextArea
+            label="Draft"
+            value={draft}
+            onChange={(e) => {
+              setDraft(e.target.value);
+              setDiscarded(false);
+            }}
+          />
+          <div>
+            <Button
+              variant="danger"
+              disabled={!draft}
+              onClick={() => setConfirm(true)}
+            >
+              Discard draft
+            </Button>
+          </div>
+          {discarded && (
+            <InlineNotice tone="positive">Draft discarded.</InlineNotice>
+          )}
+        </Card>
+        <Card className="sample">
+          <h2>Data states</h2>
+          <Select
+            label="State"
+            value={state}
+            onChange={(event) =>
+              setState(event.target.value as keyof typeof states)
+            }
+          >
+            {Object.keys(states).map((key) => (
+              <option key={key}>{key}</option>
+            ))}
+          </Select>
+          <DataState
+            state={state}
+            title={states[state]}
+            action={
+              state === "error" ? (
+                <Button variant="secondary" onClick={() => setState("loading")}>
+                  Retry
+                </Button>
+              ) : undefined
+            }
+          />
+        </Card>
+        <Card className="sample">
+          <h2>Identity &amp; values</h2>
+          <Avatar name="Ada Silva" />
+          <KeyValueList
+            items={[
+              { label: "Owner", value: "Ada Silva" },
+              { label: "Project", value: "orbit-web" },
+            ]}
+          />
+          <CopyButton
+            label="Copy project"
+            value="orbit-web"
+            success="Copied"
+            error="Copy failed. Select the value above."
+          />
+        </Card>
+        <Card className="sample">
+          <h2>Tabs &amp; progress</h2>
+          <Tabs
+            label="Capacity"
+            items={[
+              {
+                label: "Compute",
+                content: <Progress value={65} label="65% used" />,
+              },
+              {
+                label: "Storage",
+                content: <Progress value={20} label="20% used" />,
+              },
+            ]}
+          />
+          <Separator />
+          <a className="example-link" href="#console/resources">
+            View resource cards
+          </a>
+        </Card>
+        <Card className="sample">
+          <h2>Notices</h2>
+          <InlineNotice>New version available.</InlineNotice>
+          <InlineNotice tone="warning">Approaching quota.</InlineNotice>
+          <InlineNotice tone="danger">Connection lost.</InlineNotice>
+        </Card>
+        <Card className="sample">
+          <h2>Contextual help</h2>
+          <div>
+            <Tooltip
+              label="Replica count"
+              description="The number of running instances of a service."
+            />
+          </div>
+          <div>
+            <Popover label="About this preview">
+              All examples use local data. Reload the page to reset this form.
+            </Popover>
+          </div>
+          <Disclosure title="When to use a dialog">
+            Use a dialog when an action needs a decision before the user
+            continues.
+          </Disclosure>
+        </Card>
+        <Card className="sample">
+          <h2>Action menu</h2>
+          <p>Change the label in the button example.</p>
+          <div>
+            <DropdownMenu
+              label="Set label"
+              actions={["Create project", "Invite member", "Save changes"].map(
+                (label) => ({ label, onSelect: () => setValue(label) }),
+              )}
+            />
+          </div>
+          <output>{caption}</output>
+        </Card>
+        <Card className="sample">
+          <h2>Commands</h2>
+          <p>
+            Search available destinations. Press Enter to open the first result.
+          </p>
+          <div>
+            <Button variant="secondary" onClick={() => setCommand(true)}>
+              Go to page
+            </Button>
+          </div>
+        </Card>
       </div>
+      {command && (
+        <CommandDialog
+          title="Go to page"
+          searchLabel="Find a page"
+          emptyLabel="No matching pages"
+          closeLabel="Close"
+          onDismiss={() => setCommand(false)}
+          actions={[
+            { label: "Projects", onSelect: () => (location.hash = "projects") },
+            {
+              label: "Applications",
+              onSelect: () => (location.hash = "console"),
+            },
+            {
+              label: "Releases",
+              onSelect: () => (location.hash = "console/releases"),
+            },
+            {
+              label: "Resources",
+              onSelect: () => (location.hash = "console/resources"),
+            },
+          ]}
+        />
+      )}
+      {confirm && (
+        <ConfirmDialog
+          title="Discard this draft?"
+          cancelLabel="Cancel"
+          confirmLabel="Discard"
+          destructive
+          onDismiss={() => setConfirm(false)}
+          onConfirm={() => {
+            setDraft("");
+            setDiscarded(true);
+            setConfirm(false);
+          }}
+        >
+          The text in this example will be cleared.
+        </ConfirmDialog>
+      )}
       {open && (
         <Dialog title={caption} onDismiss={() => setOpen(false)}>
           <p>Press Escape or use the close button to return to the preview.</p>

@@ -1,6 +1,6 @@
 # Pyahu Design System
 
-Private workspace for web applications. [UI Lab](apps/lab/src) uses the same components in a project manager and an interactive component gallery. Projects and preferences stay in your browser's local storage. Use sample data only.
+Private workspace for web applications. [UI Lab](apps/lab/src) uses the same components in a project manager, an operations console and an interactive gallery. Projects and preferences stay in your browser's local storage. Use sample data only.
 
 ## Run UI Lab
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Try creating a project, then open **Components** to test labels, button variants and keyboard interaction. **Appearance** applies to both views.
+Open the URL printed by Vite. Open **Projects** to create and edit a record. In **Console**, choose an environment, filter the table and open a row’s details. Use **Components** to explore states, controls and keyboard interactions.
 
 ## Use the components
 
@@ -35,17 +35,51 @@ export function ProjectSearch() {
 - [CSS](packages/css/styles.css) includes the tokens and provides framework-independent classes such as `py-button py-button--primary`.
 - [React](packages/react/src/index.tsx) adds typed controls for React 19. Mount `Dialog` while open, unmount it on dismissal and include a visible close or cancel button.
 
+## Component guide
+
+| Task                             | Components                                                                       | Working example                                     |
+| -------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Organize an application          | AppShell, Navigation, Breadcrumbs, PageHeader, Avatar, Card, Separator           | [Console layout](apps/lab/src/console.tsx)          |
+| Collect input                    | Button, TextField, TextArea, Select, Checkbox, RadioGroup, Switch                | [Form controls](apps/lab/src/components.tsx)        |
+| Browse records                   | Table, Pagination, KeyValueList, Tabs, Progress, CopyButton                      | [Directory and details](apps/lab/src/console.tsx)   |
+| Explain a state                  | Badge, DataState, Skeleton, InlineNotice                                         | [Status examples](apps/lab/src/components.tsx)      |
+| Present an action or explanation | Dialog, ConfirmDialog, DropdownMenu, Popover, Tooltip, Disclosure, CommandDialog | [Interactive examples](apps/lab/src/components.tsx) |
+
+Use status labels alongside color. Keep errors, missing permissions and empty results distinct. For dense tables, keep the record name, state and detail action visible on narrow screens. Put any hidden values in the detail view. Provide explicit labels for icon buttons and translate labels in the consuming app.
+
 ## Customize a theme
 
 Set attributes on the same element. Use the smallest scope that covers all affected controls.
 
-| Attribute                  | Values                        |
-| -------------------------- | ----------------------------- |
-| `data-py-theme` (required) | `light`, `dark`               |
-| `data-py-accent`           | `blue` (default), `teal`      |
-| `data-py-radius`           | `rounded` (default), `square` |
+| Attribute                  | Values                          |
+| -------------------------- | ------------------------------- |
+| `data-py-theme` (required) | `light`, `dark`                 |
+| `data-py-accent`           | `blue` (default), `teal`        |
+| `data-py-radius`           | `rounded` (default), `square`   |
+| `data-py-density`          | `standard` (default), `compact` |
 
-For a custom palette, override `--py-action`, `--py-on-action` and `--py-highlight` after the shared CSS. Check text contrast and keyboard focus in both themes. Fonts and logos belong to the app. The shared packages make no network requests.
+### Use your own brand color
+
+Choose **Appearance → Accent color → Custom** in UI Lab. Enter a six-digit hex color and select **Copy CSS**. Load the result after the shared CSS. Put `class="my-app" data-py-theme="dark"` on your app container. You can rename the class in both places. **Apply** saves the preview in this browser.
+
+To set a brand at runtime, use the same generator in any JavaScript application.
+
+```js
+import { createAccent } from "@pyahu/tokens/theme";
+
+const root = document.querySelector(".my-app");
+for (const [key, value] of Object.entries(createAccent("#6c2dd4"))) {
+  root.style.setProperty(key, value);
+}
+```
+
+The original color fills primary actions. The generator chooses black or white button text and separate highlights for light and dark surfaces. Status colors remain independent. Check contrast and focus again if you change the background or panel tokens. Fonts and logos belong to the application.
+
+## Adopt in an existing app
+
+Start with one read-only view. Keep the existing router, identity, permissions and data fetching in the host app. Scope the theme to the view, map the host’s existing variables to semantic tokens, then replace individual controls. Test empty, loading, failure and restricted states before migrating a second view.
+
+React components use React 19 and a client entry point. Framework-independent CSS can also be used with older React versions. The examples target modern browsers with native dialog, popover and CSS light-dark support. The packages are private workspaces. External installation and production migration are separate steps.
 
 ## Verify changes
 

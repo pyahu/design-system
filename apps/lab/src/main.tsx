@@ -20,7 +20,7 @@ import "@pyahu/css/styles.css";
 import "./lab.css";
 
 const ConsoleDemo = lazy(() => import("./console"));
-const Components = lazy(() => import("./components"));
+const Components = lazy(() => import("./catalog"));
 
 function useLocal<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(() => {
@@ -56,6 +56,8 @@ function App() {
   const [draft, setDraft] = useState<Preferences>();
   const { theme, accent, radius, density, color, background } = draft ?? prefs;
   const [route, setRoute] = useState(location.hash);
+  const componentView =
+    route === "#components" || route.startsWith("#components/");
   const consoleView = route.startsWith("#console");
   useEffect(() => {
     const navigate = () => setRoute(location.hash);
@@ -101,9 +103,7 @@ function App() {
           </a>
           <nav aria-label="Main">
             <a
-              aria-current={
-                !consoleView && route !== "#components" ? "page" : undefined
-              }
+              aria-current={!consoleView && !componentView ? "page" : undefined}
               href="#projects"
             >
               Projects
@@ -112,7 +112,7 @@ function App() {
               Console
             </a>
             <a
-              aria-current={route === "#components" ? "page" : undefined}
+              aria-current={componentView ? "page" : undefined}
               href="#components"
             >
               Components
@@ -146,8 +146,8 @@ function App() {
         <Suspense fallback={<p role="status">Loading…</p>}>
           {consoleView ? (
             <ConsoleDemo route={route} />
-          ) : route === "#components" ? (
-            <Components />
+          ) : componentView ? (
+            <Components route={route} />
           ) : (
             <Projects projects={projects} onChange={saveProjects} />
           )}

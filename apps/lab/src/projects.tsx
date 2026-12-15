@@ -1,5 +1,6 @@
-import { useState, useRef } from "react";
-import { Card, Badge, Button, Dialog, TextField, Select } from "@pyahu/react";
+import { statuses, type Project } from "./project";
+import { useState, lazy, Suspense } from "react";
+import { Card, Badge, Button } from "@pyahu/react";
 import {
   Box,
   Orbit,
@@ -14,18 +15,13 @@ import {
   SearchX,
 } from "lucide-react";
 
+const ProjectEditor = lazy(() => import("./project-editor"));
 const tones = {
   Active: "positive",
   Draft: "neutral",
   Paused: "warning",
 } as const;
 const icons = [Orbit, Layers, Box, Workflow, Braces, Hexagon];
-type Project = {
-  id: number;
-  name: string;
-  description: string;
-  status: keyof typeof tones;
-};
 export const examples: Project[] = [
   {
     id: 1,
@@ -66,89 +62,6 @@ export const examples: Project[] = [
     status: "Draft",
   },
 ];
-const statuses = Object.keys(tones);
-const options = statuses.map((status) => (
-  <option key={status}>{status}</option>
-));
-
-function ProjectEditor({
-  project,
-  projects,
-  onSave,
-  onDismiss,
-}: {
-  project: Project;
-  projects: Project[];
-  onSave: (project: Project) => void;
-  onDismiss: () => void;
-}) {
-  const [error, setError] = useState("");
-  const input = useRef<HTMLInputElement>(null);
-  const isNew = !project.id;
-  return (
-    <Dialog
-      title={isNew ? "New project" : "Edit project"}
-      onDismiss={onDismiss}
-    >
-      <form
-        noValidate
-        onSubmit={(event) => {
-          event.preventDefault();
-          const data = new FormData(event.currentTarget);
-          const name = String(data.get("name")).trim();
-          const duplicate = projects.some(
-            (p) =>
-              p.id !== project.id &&
-              p.name.toLowerCase() === name.toLowerCase(),
-          );
-          if (!name || duplicate) {
-            setError(
-              !name
-                ? "Enter a project name."
-                : "A project with this name already exists.",
-            );
-            input.current?.focus();
-            return;
-          }
-          onSave({
-            id: project.id || Math.max(0, ...projects.map((p) => p.id)) + 1,
-            name,
-            description: String(data.get("description")).trim(),
-            status: data.get("status") as Project["status"],
-          });
-        }}
-      >
-        <TextField
-          label="Project name"
-          name="name"
-          ref={input}
-          required
-          maxLength={54}
-          error={error}
-          defaultValue={project.name}
-          onChange={() => setError("")}
-        />
-        <TextField
-          label="Description (optional)"
-          name="description"
-          maxLength={120}
-          defaultValue={project.description}
-        />
-        <Select label="Status" name="status" defaultValue={project.status}>
-          {options}
-        </Select>
-        <div className="actions">
-          <Button variant="ghost" onClick={onDismiss}>
-            Cancel
-          </Button>
-          <Button type="submit">
-            {isNew ? "Create project" : "Save changes"}
-          </Button>
-        </div>
-      </form>
-    </Dialog>
-  );
-}
 
 export function Projects({
   projects,
@@ -261,21 +174,25 @@ export function Projects({
         </div>
       )}
       {editing && (
-        <ProjectEditor
-          project={editing}
-          projects={projects}
-          onDismiss={() => setEditing(undefined)}
-          onSave={(project) => {
-            onChange(
-              editing.id
-                ? projects.map((p) => (p.id === project.id ? project : p))
-                : [project, ...projects],
-            );
-            clearFilters();
-            setMessage(project.name + (editing.id ? " updated." : " created."));
-            setEditing(undefined);
-          }}
-        />
+        <Suspense fallback={<span role="status">Loading…</span>}>
+          <ProjectEditor
+            project={editing}
+            projects={projects}
+            onDismiss={() => setEditing(undefined)}
+            onSave={(project) => {
+              onChange(
+                editing.id
+                  ? projects.map((p) => (p.id === project.id ? project : p))
+                  : [project, ...projects],
+              );
+              clearFilters();
+              setMessage(
+                project.name + (editing.id ? " updated." : " created."),
+              );
+              setEditing(undefined);
+            }}
+          />
+        </Suspense>
       )}
     </>
   );

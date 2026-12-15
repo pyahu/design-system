@@ -307,12 +307,14 @@ test("menu, tooltip, popover and commands work without a mouse", async ({
   await expect(page.getByRole("tooltip")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("tooltip")).toBeHidden();
-  await page.getByRole("button", { name: "About this preview" }).focus();
+  const about = page.getByRole("button", { name: "About this preview" });
+  await about.focus();
   await page.keyboard.press("Enter");
   await expect(
     page.getByRole("group", { name: "About this preview" }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
+  await expect(about).toBeFocused();
   await page.getByRole("button", { name: "Go to page" }).focus();
   await page.keyboard.press("Enter");
   await expect(

@@ -1,0 +1,234 @@
+.py-trend {
+  margin: 0;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  font: 400 0.875rem var(--py-sans);
+  color: var(--py-text);
+}
+.py-trend-plot {
+  height: clamp(220px, 32vw, 300px);
+  font: 400 0.75rem var(--py-mono);
+}
+.py-trend :focus-visible,
+.py-calendar button:focus-visible {
+  outline: 2px solid var(--py-highlight);
+  outline-offset: 1px;
+}
+.py-calendar {
+  max-width: 100%;
+  overflow: auto;
+  padding: 4px;
+  color: var(--py-text);
+  font: 500 0.9375rem var(--py-sans);
+}
+.py-calendar .rdp-root {
+  --rdp-accent-color: var(--py-highlight);
+  --rdp-accent-background-color: var(--py-tint);
+  --rdp-day_button-border-radius: var(--py-corner);
+  --rdp-range_start-date-background-color: var(--py-action);
+  --rdp-range_end-date-background-color: var(--py-action);
+  --rdp-range_start-color: var(--py-on-action);
+  --rdp-range_end-color: var(--py-on-action);
+  --rdp-day-width: clamp(31px, 9vw, 44px);
+  --rdp-day-height: var(--rdp-day-width);
+  --rdp-day_button-width: calc(var(--rdp-day-width) - 2px);
+  --rdp-day_button-height: var(--rdp-day_button-width);
+  --rdp-animation_duration: var(--py-duration);
+  --rdp-selected-border: 1px solid transparent;
+}
+.py-calendar .rdp-selected {
+  font-size: inherit;
+  font-weight: 600;
+}
+.py-calendar .rdp-caption_label {
+  font-size: 1rem;
+}
+.py-calendar .rdp-weekday {
+  color: var(--py-muted);
+  opacity: 1;
+}
+.py-calendar .rdp-selected:not(.rdp-range_middle) .rdp-day_button {
+  background: var(--py-action);
+  color: var(--py-on-action);
+}
+.py-calendar .rdp-day:not(.rdp-selected) button:enabled:hover {
+  background: var(--py-tint);
+}
+.py-virtual {
+  overflow: auto;
+  contain: strict;
+  border: 1px solid var(--py-line);
+  border-radius: var(--py-radius-panel);
+  color: var(--py-text);
+  font: 400 0.9375rem var(--py-sans);
+  background: var(--py-panel);
+}
+.py-virtual:focus-visible {
+  outline: 2px solid var(--py-highlight);
+  outline-offset: 2px;
+}
+.py-virtual-row {
+  position: absolute;
+  inset: 0 0 auto;
+  border-bottom: 1px solid var(--py-line);
+  padding: 12px 16px;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.py-virtual-row:hover {
+  background: var(--py-subtle);
+}
+.py-toaster[data-sonner-toaster] .py-toast[data-sonner-toast] {
+  font: 500 0.9375rem/1.45 var(--py-sans);
+  background: var(--py-panel);
+  color: var(--py-text);
+  border: 1px solid var(--py-line);
+  border-radius: var(--py-radius-panel);
+  box-shadow: 0 12px 40px #0003;
+}
+.py-toaster[data-sonner-toaster]
+  .py-toast[data-sonner-toast]
+  [data-description] {
+  color: var(--py-muted);
+}
+.py-toaster[data-sonner-toaster] .py-toast[data-sonner-toast] [data-button] {
+  background: var(--py-action);
+  color: var(--py-on-action);
+  border-radius: var(--py-corner);
+  font: 500 0.875rem var(--py-sans);
+}
+.py-toaster[data-sonner-toaster]
+  .py-toast[data-sonner-toast]
+  [data-close-button] {
+  color: var(--py-text);
+  background: var(--py-panel);
+  border-color: var(--py-outline);
+}
+.py-toaster[data-sonner-toaster] .py-toast[data-sonner-toast] [data-icon] {
+  color: var(--py-info);
+}
+.py-toaster .py-toast[data-type="success"] [data-icon] {
+  color: var(--py-positive);
+}
+.py-toaster .py-toast[data-type="warning"] [data-icon] {
+  color: var(--py-warning);
+}
+.py-toaster .py-toast[data-type="error"] [data-icon] {
+  color: var(--py-danger);
+}
+.py-toaster[data-sonner-toaster]
+  .py-toast[data-sonner-toast]
+  button:focus-visible {
+  outline: 2px solid var(--py-highlight);
+  outline-offset: 2px;
+}
+.py-sortable {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  font: 500 0.9375rem var(--py-sans);
+}
+.py-sortable-row {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 6px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--py-line);
+  border-radius: var(--py-corner);
+  background: var(--py-panel);
+  color: var(--py-text);
+  overflow-wrap: anywhere;
+}
+.py-sortable-row[data-dragging="true"] {
+  border-color: var(--py-highlight);
+  box-shadow: 0 12px 36px #0003;
+}
+.py-sortable-row button {
+  padding-inline: 10px;
+  font-size: 1.125rem;
+}
+.py-sortable-row .py-grip {
+  cursor: grab;
+  color: var(--py-muted);
+  touch-action: none;
+}
+.py-sortable-row .py-grip:active {
+  cursor: grabbing;
+}
+.py-editor {
+  border: 1px solid var(--py-outline);
+  border-radius: var(--py-radius-panel);
+  background: var(--py-panel);
+  min-height: 210px;
+  color: var(--py-text);
+  overflow-wrap: anywhere;
+  font: 400 1rem/1.65 var(--py-sans);
+}
+.py-format {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+  border-bottom: 1px solid var(--py-line);
+}
+.py-format button {
+  font-size: 0.875rem;
+  padding: 6px 12px;
+  min-height: 36px;
+}
+.py-format button[aria-pressed="true"] {
+  color: var(--py-highlight);
+  background: var(--py-tint);
+}
+.py-editor-content {
+  padding: 20px;
+  min-height: 190px;
+  white-space: pre-wrap;
+  outline: none;
+}
+.py-editor-content:focus-visible {
+  outline: 2px solid var(--py-highlight);
+  outline-offset: -2px;
+  border-radius: 0 0 var(--py-radius-panel) var(--py-radius-panel);
+}
+.py-editor-content :is(p, h1, h2, h3, h4, h5, h6) {
+  color: inherit;
+  margin: 0 0 0.65em;
+  display: block;
+}
+.py-editor-content :is(ul, ol) {
+  padding-inline-start: 1.6em;
+}
+.py-editor-content blockquote {
+  margin: 1em 0;
+  border-inline-start: 3px solid var(--py-highlight);
+  padding-inline-start: 1em;
+}
+.py-editor-content pre {
+  white-space: pre-wrap;
+  background: var(--py-page);
+  padding: 12px;
+}
+.py-editor-content code {
+  font-family: var(--py-mono);
+}
+@media (max-width: 480px) {
+  .py-sortable-row {
+    padding: 6px;
+    gap: 2px;
+  }
+  .py-sortable-row button {
+    padding-inline: 8px;
+  }
+  .py-editor-content {
+    padding: 12px;
+  }
+  .py-format button {
+    padding-inline: 9px;
+  }
+}

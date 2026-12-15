@@ -1,3 +1,4 @@
+import { Examples } from "./examples";
 import { useState } from "react";
 import {
   Popover,
@@ -59,6 +60,7 @@ export default function Components() {
           </p>
         </div>
       </div>
+      <Examples route="#components" />
       <div className="catalog">
         <Card className="sample">
           <h2>TextField &amp; Select</h2>

@@ -64,6 +64,20 @@ Use `Table` for static rows. Use `DataTable` with `useDataTable` for interactive
 
 Use status labels alongside color. Keep errors, missing permissions and empty results distinct. For dense tables, keep the record name, state and detail action visible on narrow screens. Put any hidden values in the detail view. Provide explicit labels for icon buttons and translate labels in the consuming app.
 
+## Optional integrations
+
+Open **Components** in UI Lab and choose an example. Each link below opens the working source. Import the shared styles once and load `@pyahu/css/integrations.css` on views that use these components. Import React modules by subpath to keep unrelated features out of the initial bundle. All dependencies install with the workspace.
+
+| Import path                  | Community library                                                           | Example and usage                                                                                                                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@pyahu/react/charts`        | [Recharts](https://recharts.github.io/)                                     | [TrendChart](apps/lab/src/examples/charts.tsx) renders a line or bar series and a table from the same points. Supply a chart name, axis labels and an empty message.               |
+| `@pyahu/react/calendar`      | [React DayPicker](https://daypicker.dev/)                                   | [Calendar](apps/lab/src/examples/calendar.tsx) accepts DayPicker props, including locale, disabled dates and single, multiple or range selection.                                  |
+| `@pyahu/react/form`          | [React Hook Form](https://react-hook-form.com/) and [Zod](https://zod.dev/) | [useZodForm](apps/lab/src/project-editor.tsx) infers input and parsed values from your schema. Register native fields and pass each error message to its field.                    |
+| `@pyahu/react/virtual`       | [TanStack Virtual](https://tanstack.com/virtual/latest)                     | [VirtualList](apps/lab/src/examples/virtual.tsx) measures visible rows. Provide stable keys and an estimated row height. Use the ref to jump to a zero-based index.                |
+| `@pyahu/react/notifications` | [Sonner](https://sonner.emilkowal.ski/)                                     | Mount one [Toaster](apps/lab/src/examples/notifications.tsx) in the themed app. Call `toast` with a message and optional action. Keep essential actions available after dismissal. |
+| `@pyahu/react/sortable`      | [dnd kit](https://dndkit.com/)                                              | [SortableList](apps/lab/src/examples/sortable.tsx) reorders one controlled array by stable ID. Provide accessible names for the drag handle and move buttons.                      |
+| `@pyahu/react/editor`        | [Tiptap](https://tiptap.dev/)                                               | [RichTextEditor](apps/lab/src/examples/editor.tsx) takes an initial JSON document and emits updated JSON. Store it in the host app if drafts should survive navigation.            |
+
 ## Customize a theme
 
 Set attributes on the same element. Use the smallest scope that covers all affected controls.

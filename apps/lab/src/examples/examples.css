@@ -1,0 +1,203 @@
+.examples-layout {
+  display: grid;
+  grid-template-columns: 218px minmax(0, 1fr);
+  gap: 44px;
+}
+.examples-nav,
+.examples-nav a,
+.examples-back,
+.example-title,
+.example-controls,
+.example-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.examples-nav {
+  margin-bottom: 32px;
+}
+.examples-nav a,
+.examples-back {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--py-muted);
+  padding: 10px 12px;
+  border-radius: var(--py-corner);
+  border: 1px solid var(--py-line);
+}
+.examples-nav svg {
+  color: var(--py-highlight);
+  width: 16px;
+  height: 16px;
+}
+.examples-nav a:hover,
+.examples-back:hover {
+  color: var(--py-text);
+  background: var(--py-subtle);
+}
+.examples-nav a[aria-current] {
+  background: var(--py-tint);
+  color: var(--py-highlight);
+}
+.examples-layout aside {
+  border-right: 1px solid var(--py-line);
+  padding-right: 20px;
+}
+.examples-layout .examples-nav {
+  display: grid;
+  gap: 5px;
+}
+.examples-layout .examples-nav a {
+  border: 0;
+  gap: 12px;
+}
+.examples-back {
+  border: 0;
+  margin-bottom: 16px;
+  padding-inline: 6px;
+  color: var(--py-text);
+}
+.example-title {
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+.example-title h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 4vw, 2.25rem);
+}
+.example-title span,
+.example-import code {
+  font: 400 0.8125rem var(--py-mono);
+  color: var(--py-muted);
+}
+.example-import {
+  padding-top: 16px;
+}
+.example-content {
+  min-width: 0;
+}
+.example-demo {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.example-demo h2 {
+  margin-bottom: 5px;
+  font-size: 1.25rem;
+}
+.example-demo p {
+  max-width: 65ch;
+}
+.example-controls {
+  justify-content: space-between;
+  gap: 16px;
+}
+.example-controls .py-field {
+  min-width: 140px;
+}
+.example-buttons {
+  gap: 10px;
+}
+.example-buttons button[aria-pressed="true"] {
+  color: var(--py-highlight);
+  background: var(--py-tint);
+}
+.example-demo form {
+  max-width: 480px;
+}
+.example-demo code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .examples-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .examples-layout aside {
+    padding: 0;
+    border: 0;
+  }
+  .examples-layout .examples-nav {
+    display: flex;
+    margin-bottom: 0;
+  }
+  .examples-layout .examples-nav a {
+    border: 1px solid var(--py-line);
+    gap: 6px;
+  }
+  .examples-back {
+    margin-bottom: 8px;
+  }
+}
+@media (max-width: 540px) {
+  .examples-layout .examples-nav,
+  .examples-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .examples-nav a,
+  .examples-layout .examples-nav a {
+    padding: 9px 7px;
+    font-size: 0.81rem;
+    gap: 6px;
+  }
+  .examples-nav a svg {
+    width: 14px;
+    height: 14px;
+  }
+  .example-title {
+    margin-bottom: 16px;
+  }
+  .example-demo {
+    padding: 14px;
+  }
+}
+.calendar-example {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.period {
+  min-width: min(100%, 180px);
+  display: grid;
+  gap: 20px;
+}
+.period p {
+  font-size: 0.875rem;
+}
+.period strong {
+  display: block;
+  font-weight: 500;
+  margin: 4px 0 16px;
+}
+.build-row {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 500px) {
+  .build-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px;
+  }
+  .build-row .py-badge {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .build-row > span:first-of-type {
+    grid-column: 1;
+  }
+}
+.example-json {
+  background: var(--py-page);
+  padding: 16px;
+  max-height: 300px;
+  white-space: pre-wrap;
+  overflow: auto;
+  font: 400 0.8125rem/1.6 var(--py-mono);
+}

@@ -132,6 +132,12 @@ The checked-in assets are sufficient for development and CI. Maintainers with a 
 
 ## Share a private build
 
+### Next.js App Router
+
+Import `Card`, `Badge`, `Table` and layout components from `@pyahu/react/server` in Server Components. They render HTML without a client boundary. Use `@pyahu/react` for interactive controls. The [directory](tests/consumer/app/page.jsx) keeps search and pagination on the server.
+
+The [queue](tests/consumer/app/queue.jsx) is a separate example of a read that users refresh without navigating. Only that widget mounts a TanStack Query client. It preserves the last good count after a failed refresh. Install `@tanstack/react-query` in the consuming app if you need that behavior.
+
 Run `npm run verify` on Node 24 or newer. The consumer test packs the three workspaces, installs them outside the repository and checks every export with TypeScript and Vite. Its [Next.js directory](tests/consumer/app/page.jsx) demonstrates server pagination, search, details and an independent theme. It uses synthetic data. Port 4198 must be free during this test.
 
 To try the same build locally, run `npm pack -w @pyahu/tokens -w @pyahu/css -w @pyahu/react` and install the three archives together in a React 19 app. Keep the packages private. Treat the exported paths, documented props, classes and semantic tokens as the compatibility surface. During 0.x, announce breaking changes in a minor release with a migration example. Use patch versions for compatible fixes. Test an upgrade in a second application before marking a component stable.

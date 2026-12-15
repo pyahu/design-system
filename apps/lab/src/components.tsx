@@ -129,7 +129,7 @@ export default function Components() {
         <Sample
           query={query}
           names="badge"
-          module="controls"
+          module="server"
           guide="Include text so status is clear without color."
         >
           <h2>Badge</h2>

@@ -9,6 +9,11 @@
       "development": "./src/index.tsx",
       "import": "./dist/index.js"
     },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "development": "./src/server.tsx",
+      "import": "./dist/server.js"
+    },
     "./charts": {
       "types": "./dist/charts.d.ts",
       "development": "./src/charts.tsx",

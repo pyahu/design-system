@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Table } from "./data.js";
+import { Table } from "./server.js";
 
 export type ChartPoint = { label: string; value: number };
 export function TrendChart({

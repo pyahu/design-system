@@ -16,7 +16,7 @@ import {
   type TableOptions,
   type ReactTable,
 } from "@tanstack/react-table";
-import { Table } from "./data.js";
+import { Table } from "./server.js";
 
 const features = tableFeatures({
   columnFilteringFeature,

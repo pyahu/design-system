@@ -1,4 +1,6 @@
-import { Button, Card, Badge, TextField, Table } from "@pyahu/react";
+import { Button, TextField } from "@pyahu/react";
+import { Card, Badge, Table } from "@pyahu/react/server";
+import { Queue } from "./queue";
 import { Calendar } from "@pyahu/react/calendar";
 import { RichTextEditor } from "@pyahu/react/editor";
 
@@ -58,6 +60,7 @@ export default async function Directory({ searchParams }) {
           {page < count && <a href={link(page + 1)}>Next</a>}
         </nav>
       </Card>
+      <Queue />
       <Calendar mode="single" defaultMonth={new Date("2026-01-15T12:00:00Z")} />
       <RichTextEditor
         label="Notes"

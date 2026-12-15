@@ -136,21 +136,6 @@ export function TextArea(props: ComponentProps<"textarea"> & FieldProps) {
   );
 }
 
-export function Badge({
-  tone = "neutral",
-  className,
-  ...props
-}: ComponentProps<"span"> & {
-  tone?: "neutral" | "positive" | "warning" | "danger" | "info";
-}) {
-  return (
-    <span
-      className={classes("py-badge", "py-badge--" + tone, className)}
-      {...props}
-    />
-  );
-}
-
 type DialogProps = {
   placement?: "center" | "end";
   role?: "dialog" | "alertdialog";

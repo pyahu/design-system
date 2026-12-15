@@ -51,7 +51,8 @@ try {
     "react-dom@19.3.1",
     "@types/react@19.3.4",
     "@types/react-dom@19",
-    "next@16.4.6",
+    "next@16.5.2",
+    "@tanstack/react-query@5.108.7",
   ]);
   for (const name of packages) {
     for (const entry of Object.values(manifest(name).exports)) {
@@ -153,6 +154,22 @@ try {
   await expect(p.locator(".py-table tbody tr").first()).toContainText(
     "Gateway",
   );
+  await expect(p.getByText("3 jobs waiting")).toBeVisible();
+  const queue = p.getByRole("region", { name: "Job queue" });
+  const refresh = queue.getByRole("button", { name: "Refresh queue" });
+  await p.route("**/api/queue", (route) =>
+    route.fulfill({ json: { waiting: null } }),
+  );
+  await refresh.click();
+  await expect(queue.getByRole("alert")).toContainText("Could not refresh");
+  await expect(p.getByText("3 jobs waiting")).toBeVisible();
+  await p.unroute("**/api/queue");
+  await p.route("**/api/queue", (route) =>
+    route.fulfill({ json: { waiting: 0 } }),
+  );
+  await refresh.click();
+  await expect(p.getByText("Queue empty")).toBeVisible();
+  await expect(queue.getByRole("alert")).toHaveCount(0);
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

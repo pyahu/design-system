@@ -1,30 +1,6 @@
-import {
-  useEffect,
-  useState,
-  type ReactNode,
-  type ComponentProps,
-} from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "./controls.js";
 
-export function Table({
-  caption,
-  children,
-  ...props
-}: Omit<ComponentProps<"table">, "className"> & { caption: string }) {
-  return (
-    <div
-      className="py-table-wrap"
-      tabIndex={0}
-      role="region"
-      aria-label={caption}
-    >
-      <table className="py-table" {...props}>
-        <caption>{caption}</caption>
-        {children}
-      </table>
-    </div>
-  );
-}
 export function Pagination({
   label,
   previous,

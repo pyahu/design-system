@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   AppShell,
   Avatar,
@@ -17,7 +17,9 @@ import {
   Progress,
   Select,
   Separator,
-  Table,
+  DataTable,
+  useDataTable,
+  type DataColumn,
   Tabs,
 } from "@pyahu/react";
 import {
@@ -224,17 +226,106 @@ function AppTable({
   environment: string;
   releases: boolean;
 }) {
-  const [page, setPage] = useState(1);
-  const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Application>();
-  const [sort, setSort] = useState<"ascending" | "descending">("ascending");
-  const results = rows
-    .filter((row) => row.name.includes(query.trim().toLowerCase()))
-    .sort(
-      (a, b) => a.name.localeCompare(b.name) * (sort === "ascending" ? 1 : -1),
-    );
-  const limit = 5;
-  const pages = Math.ceil(results.length / limit);
+  const columns = useMemo<DataColumn<Application>[]>(
+    () => [
+      {
+        accessorKey: "name",
+        header: "Application",
+        sortFn: "alphanumeric",
+        filterFn: "includesString",
+        cell: ({ row }) => {
+          const app = row.original;
+          return (
+            <div className="service">
+              <span>
+                {app.type === "Worker" ? (
+                  <Layers />
+                ) : app.type === "Scheduled job" ? (
+                  <Database />
+                ) : (
+                  <Server />
+                )}
+              </span>
+              <div>
+                {app.name}
+                <small>{releases ? "v" + app.version : app.type}</small>
+              </div>
+            </div>
+          );
+        },
+      },
+      {
+        accessorKey: "status",
+        header: "Status",
+        sortFn: "alphanumeric",
+        cell: ({ row }) => (
+          <Badge tone={tones[row.original.status]}>{row.original.status}</Badge>
+        ),
+      },
+      {
+        accessorKey: "version",
+        header: "Version",
+        sortFn: "alphanumeric",
+        cell: ({ row }) => <code>v{row.original.version}</code>,
+      },
+      releases
+        ? {
+            accessorKey: "commit",
+            header: "Commit",
+            enableSorting: false,
+            cell: ({ row }) => <code>{row.original.commit}</code>,
+          }
+        : { accessorKey: "replicas", header: "Replicas", sortFn: "basic" },
+      releases
+        ? {
+            id: "image",
+            header: "Image",
+            cell: ({ row }) => (
+              <code>
+                {row.original.name}:{row.original.version}
+              </code>
+            ),
+          }
+        : {
+            accessorKey: "cpu",
+            header: "CPU",
+            sortFn: "basic",
+            cell: ({ row }) => (
+              <Progress
+                label={row.original.cpu + "%"}
+                value={row.original.cpu}
+              />
+            ),
+          },
+      {
+        id: "details",
+        header: () => <span className="sr-only">Details</span>,
+        cell: ({ row }) => (
+          <Button
+            variant="ghost"
+            aria-label={"Inspect " + row.original.name}
+            onClick={() => setSelected(row.original)}
+          >
+            <ChevronRight />
+          </Button>
+        ),
+      },
+    ],
+    [releases],
+  );
+  const table = useDataTable<Application>({
+    data: rows,
+    columns,
+    getRowId: (app) => app.name,
+    initialState: {
+      sorting: [{ id: "name", desc: false }],
+      pagination: { pageIndex: 0, pageSize: 5 },
+    },
+  });
+  const name = table.getColumn("name")!;
+  const count = table.getRowCount();
+  const pages = table.getPageCount();
   return (
     <>
       <Card className="directory">
@@ -246,111 +337,29 @@ function AppTable({
               type="search"
               aria-label="Search applications"
               placeholder="Search applications"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setPage(1);
-              }}
+              value={String(name.getFilterValue() ?? "")}
+              onChange={(event) => name.setFilterValue(event.target.value)}
             />
           </div>
           <span role="status">
-            {results.length} of {rows.length}
+            {count} of {rows.length}
           </span>
         </div>
-        {results.length ? (
+        {count ? (
           <>
-            <Table
+            <DataTable
+              table={table}
+              rowHeader="name"
               caption={
                 (releases ? "Releases" : "Applications") + " in " + environment
               }
-            >
-              <thead>
-                <tr>
-                  <th scope="col" aria-sort={sort}>
-                    <button
-                      type="button"
-                      className="sort"
-                      onClick={() => {
-                        setSort(
-                          sort === "ascending" ? "descending" : "ascending",
-                        );
-                        setPage(1);
-                      }}
-                    >
-                      Application{" "}
-                      <span aria-hidden="true">
-                        {sort === "ascending" ? "↑" : "↓"}
-                      </span>
-                    </button>
-                  </th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Version</th>
-                  <th scope="col">{releases ? "Commit" : "Replicas"}</th>
-                  <th scope="col">{releases ? "Image" : "CPU"}</th>
-                  <th scope="col">
-                    <span className="sr-only">Details</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {results.slice((page - 1) * limit, page * limit).map((app) => (
-                  <tr key={app.name}>
-                    <th scope="row">
-                      <div className="service">
-                        <span>
-                          {app.type === "Worker" ? (
-                            <Layers />
-                          ) : app.type === "Scheduled job" ? (
-                            <Database />
-                          ) : (
-                            <Server />
-                          )}
-                        </span>
-                        <div>
-                          {app.name}
-                          <small>
-                            {releases ? "v" + app.version : app.type}
-                          </small>
-                        </div>
-                      </div>
-                    </th>
-                    <td>
-                      <Badge tone={tones[app.status]}>{app.status}</Badge>
-                    </td>
-                    <td>
-                      <code>v{app.version}</code>
-                    </td>
-                    <td>
-                      {releases ? <code>{app.commit}</code> : app.replicas}
-                    </td>
-                    <td>
-                      {releases ? (
-                        <code>
-                          {app.name}:{app.version}
-                        </code>
-                      ) : (
-                        <Progress label={app.cpu + "%"} value={app.cpu} />
-                      )}
-                    </td>
-                    <td>
-                      <Button
-                        variant="ghost"
-                        aria-label={"Inspect " + app.name}
-                        onClick={() => setSelected(app)}
-                      >
-                        <ChevronRight />
-                      </Button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
+            />
             {pages > 1 && (
               <Pagination
                 label="Results"
-                page={page}
+                page={table.state.pagination.pageIndex + 1}
                 pages={pages}
-                onChange={setPage}
+                onChange={(page) => table.setPageIndex(page - 1)}
                 previous="Previous"
                 next="Next"
               />
@@ -361,7 +370,10 @@ function AppTable({
             state="empty"
             title="No applications found"
             action={
-              <Button variant="secondary" onClick={() => setQuery("")}>
+              <Button
+                variant="secondary"
+                onClick={() => table.resetColumnFilters()}
+              >
                 Clear search
               </Button>
             }
@@ -378,7 +390,7 @@ function AppTable({
     </>
   );
 }
-export function ConsoleDemo({ route }: { route: string }) {
+export default function ConsoleDemo({ route }: { route: string }) {
   const [environment, setEnvironment] = useState("Production");
   const production = environment === "Production";
   const rows = production ? apps : staging;

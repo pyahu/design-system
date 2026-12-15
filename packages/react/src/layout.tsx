@@ -1,10 +1,4 @@
-import {
-  useId,
-  useRef,
-  useState,
-  type ReactNode,
-  type ComponentProps,
-} from "react";
+import type { ReactNode, ComponentProps } from "react";
 
 export function Card({
   as: Element = "section",
@@ -110,62 +104,4 @@ export function Avatar({ name, src }: { name: string; src?: string }) {
 }
 export function Separator() {
   return <hr className="py-separator" />;
-}
-export function Tabs({
-  label,
-  items,
-}: {
-  label: string;
-  items: readonly { label: string; content: ReactNode }[];
-}) {
-  const [selected, setSelected] = useState(0);
-  const active = selected < items.length ? selected : 0;
-  const id = useId();
-  const list = useRef<HTMLDivElement>(null);
-  return (
-    <div className="py-tabs">
-      <div role="tablist" aria-label={label} ref={list}>
-        {items.map(({ label }, i) => (
-          <button
-            type="button"
-            key={label}
-            role="tab"
-            id={id + "-tab-" + i}
-            aria-controls={id + "-panel-" + i}
-            aria-selected={active === i}
-            tabIndex={active === i ? 0 : -1}
-            onClick={() => setSelected(i)}
-            onKeyDown={(event) => {
-              const last = items.length - 1;
-              const targets: Record<string, number> = {
-                ArrowLeft: i === 0 ? last : i - 1,
-                ArrowRight: i === last ? 0 : i + 1,
-                Home: 0,
-                End: last,
-              };
-              if (!Object.hasOwn(targets, event.key)) return;
-              event.preventDefault();
-              const index = targets[event.key];
-              setSelected(index);
-              list.current?.querySelectorAll("button")[index]?.focus();
-            }}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      {items.map(({ label, content }, i) => (
-        <div
-          key={label}
-          role="tabpanel"
-          id={id + "-panel-" + i}
-          aria-labelledby={id + "-tab-" + i}
-          hidden={i !== active}
-          tabIndex={0}
-        >
-          {content}
-        </div>
-      ))}
-    </div>
-  );
 }

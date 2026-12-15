@@ -1,4 +1,11 @@
-import { StrictMode, useState, useEffect, useLayoutEffect } from "react";
+import {
+  lazy,
+  Suspense,
+  StrictMode,
+  useState,
+  useEffect,
+  useLayoutEffect,
+} from "react";
 import { createRoot } from "react-dom/client";
 import { SlidersHorizontal, Sun, Moon } from "lucide-react";
 import { Button } from "@pyahu/react";
@@ -9,11 +16,11 @@ import {
   themeTokens,
   type Preferences,
 } from "./appearance";
-import { ConsoleDemo } from "./console";
-
-import { Components } from "./components";
 import "@pyahu/css/styles.css";
 import "./lab.css";
+
+const ConsoleDemo = lazy(() => import("./console"));
+const Components = lazy(() => import("./components"));
 
 function useLocal<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(() => {
@@ -136,13 +143,15 @@ function App() {
             Browser storage unavailable. Changes will be lost on reload.
           </p>
         )}
-        {consoleView ? (
-          <ConsoleDemo route={route} />
-        ) : route === "#components" ? (
-          <Components />
-        ) : (
-          <Projects projects={projects} onChange={saveProjects} />
-        )}
+        <Suspense fallback={<p role="status">Loading…</p>}>
+          {consoleView ? (
+            <ConsoleDemo route={route} />
+          ) : route === "#components" ? (
+            <Components />
+          ) : (
+            <Projects projects={projects} onChange={saveProjects} />
+          )}
+        </Suspense>
       </main>
       {draft && (
         <Appearance

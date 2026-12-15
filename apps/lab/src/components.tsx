@@ -35,7 +35,7 @@ const states = {
   unknown: "Status unavailable",
   unsupported: "Unsupported in this environment",
 };
-export function Components() {
+export default function Components() {
   const [command, setCommand] = useState(false);
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("New project");

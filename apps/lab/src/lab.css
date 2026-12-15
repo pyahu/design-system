@@ -606,17 +606,6 @@ form {
 .table-heading span {
   white-space: nowrap;
 }
-.sort {
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  border: none;
-  padding: 4px 0;
-  cursor: pointer;
-}
-.sort:focus-visible {
-  outline: 2px solid var(--py-highlight);
-}
 .service > span {
   display: grid;
   place-items: center;

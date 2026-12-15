@@ -295,10 +295,15 @@ test("menu, tooltip, popover and commands work without a mouse", async ({
   await page.keyboard.press("ArrowDown");
   await expect(page.getByRole("menuitem").first()).toBeFocused();
   await page.keyboard.press("ArrowDown");
+  await expect(
+    page.getByRole("menuitem", { name: "Invite member" }),
+  ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(trigger).toBeFocused();
   await expect(page.getByLabel("Button label")).toHaveValue("Invite member");
-  await page.getByRole("button", { name: "Replica count" }).focus();
+  const tip = page.getByRole("button", { name: "Replica count" });
+  await tip.scrollIntoViewIfNeeded();
+  await tip.focus();
   await expect(page.getByRole("tooltip")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("tooltip")).toBeHidden();
@@ -310,7 +315,14 @@ test("menu, tooltip, popover and commands work without a mouse", async ({
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Go to page" }).focus();
   await page.keyboard.press("Enter");
-  await page.getByLabel("Find a page").fill("resources");
+  await expect(
+    page.getByRole("combobox", { name: "Find a page" }),
+  ).toBeFocused();
+  await page.keyboard.type("rsrc");
+  await expect(
+    page.getByRole("dialog").getByRole("option", { selected: true }),
+  ).toHaveText("Resources");
+  await checkAccessibility(page);
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Resources" })).toBeVisible();
 });
@@ -422,4 +434,47 @@ test("custom gradients change with the brand and export as a complete theme", as
   );
   await exported.evaluate((el) => (el.dataset.pyTheme = "light"));
   await expect(exported).toHaveCSS("background-color", "rgb(255, 255, 255)");
+});
+
+test("directory sorts numbers and resets pagination when a name filter changes", async ({
+  page,
+}) => {
+  await page.goto("/#console");
+  const cpu = page.getByRole("columnheader", { name: "CPU" });
+  await cpu.getByRole("button").click();
+  await expect(cpu).toHaveAttribute("aria-sort", "descending");
+  await expect(page.getByRole("rowheader").first()).toContainText("catalog");
+  await cpu.getByRole("button").click();
+  await expect(cpu).toHaveAttribute("aria-sort", "ascending");
+  await expect(page.getByRole("rowheader").first()).toContainText("reports");
+  await expect(page.getByRole("rowheader").nth(1)).toContainText("events");
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("searchbox").fill(" GATE ");
+  await expect(page.getByRole("rowheader")).toHaveCount(1);
+  await expect(page.getByRole("rowheader")).toHaveText(/gateway/);
+  await expect(page.getByRole("navigation", { name: "Results" })).toHaveCount(
+    0,
+  );
+  await page.getByRole("searchbox").clear();
+  await expect(page.getByRole("button", { name: "Previous" })).toBeDisabled();
+  await expect(cpu).toHaveAttribute("aria-sort", "ascending");
+});
+
+test("command palette follows the active keyboard option", async ({ page }) => {
+  await page.goto("/#components");
+  await page.getByRole("button", { name: "Go to page" }).click();
+  await page.keyboard.type("zzz");
+  await expect(page.getByText("No matching pages")).toBeVisible();
+  await page.getByRole("combobox", { name: "Find a page" }).clear();
+  await expect(
+    page.getByRole("dialog").getByRole("option", { selected: true }),
+  ).toHaveText("Projects");
+  await page.keyboard.press("ArrowDown");
+  await expect(
+    page.getByRole("dialog").getByRole("option", { selected: true }),
+  ).toHaveText("Applications");
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "Applications" }),
+  ).toBeVisible();
 });

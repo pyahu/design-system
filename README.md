@@ -35,13 +35,30 @@ export function ProjectSearch() {
 - [CSS](packages/css/styles.css) includes the tokens and provides framework-independent classes such as `py-button py-button--primary`.
 - [React](packages/react/src/index.tsx) adds typed controls for React 19. Mount `Dialog` while open, unmount it on dismissal and include a visible close or cancel button.
 
+## How we build components
+
+Pyahu owns the design tokens, themes, visual states, labels, accessible markup and integration tests. Start with semantic HTML for standard controls. For complex interactions, adapt a maintained community implementation and keep its behavior in the dependency. Keep product data, permissions and business rules in the consuming app.
+
+| Behavior                                        | Implementation                                                                     | Pyahu integration                                                                                    |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Sorting, filtering and pagination               | [TanStack Table](https://tanstack.com/table/latest/docs/guide/features)            | [DataTable and useDataTable](packages/react/src/table.tsx)                                           |
+| Focus, keyboard navigation and floating content | [Radix Primitives](https://www.radix-ui.com/primitives/docs/overview/introduction) | [Tabs](packages/react/src/tabs.tsx), [menus, popovers and tooltips](packages/react/src/overlays.tsx) |
+| Command search, ranking and selection           | [cmdk](https://github.com/dip/cmdk)                                                | [CommandDialog](packages/react/src/overlays.tsx)                                                     |
+| Form fields, disclosure and modal dialogs       | Browser controls                                                                   | [Controls](packages/react/src/controls.tsx), [forms](packages/react/src/forms.tsx)                   |
+
+Before adding a dependency, check maintenance, licensing, keyboard access, theme isolation, supported React versions and the production bundle. Reuse an existing dependency when it meets the requirements. Verify behavior in the lab and keep optional code out of unrelated screens.
+
+### Which table should I use?
+
+Use `Table` for static rows. Use `DataTable` with `useDataTable` for interactive data. Pass stable data, a unique row ID and TanStack column definitions. The hook registers filtering, sorting and pagination. The app supplies column content, accessible labels and optional controls. See the [Console directory](apps/lab/src/console.tsx) for a working example with numeric sorting, search, pagination and row details.
+
 ## Component guide
 
 | Task                             | Components                                                                       | Working example                                     |
 | -------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------- |
 | Organize an application          | AppShell, Navigation, Breadcrumbs, PageHeader, Avatar, Card, Separator           | [Console layout](apps/lab/src/console.tsx)          |
 | Collect input                    | Button, TextField, TextArea, Select, Checkbox, RadioGroup, Switch                | [Form controls](apps/lab/src/components.tsx)        |
-| Browse records                   | Table, Pagination, KeyValueList, Tabs, Progress, CopyButton                      | [Directory and details](apps/lab/src/console.tsx)   |
+| Browse records                   | Table, DataTable, Pagination, KeyValueList, Tabs, Progress, CopyButton           | [Directory and details](apps/lab/src/console.tsx)   |
 | Explain a state                  | Badge, DataState, Skeleton, InlineNotice                                         | [Status examples](apps/lab/src/components.tsx)      |
 | Present an action or explanation | Dialog, ConfirmDialog, DropdownMenu, Popover, Tooltip, Disclosure, CommandDialog | [Interactive examples](apps/lab/src/components.tsx) |
 
@@ -84,7 +101,7 @@ Use `createAccent(color)` when the host already defines its own surfaces. Both h
 
 Start with one read-only view. Keep the existing router, identity, permissions and data fetching in the host app. Scope the theme to the view, map the host’s existing variables to semantic tokens, then replace individual controls. Test empty, loading, failure and restricted states before migrating a second view.
 
-React components use React 19 and a client entry point. Framework-independent CSS can also be used with older React versions. The examples target modern browsers with native dialog, popover and CSS light-dark support. The packages are private workspaces. External installation and production migration are separate steps.
+React components use React 19 and a client entry point. Framework-independent CSS can also be used with older React versions. The examples target modern browsers with native dialog and CSS light-dark support. The packages are private workspaces. External installation and production migration are separate steps.
 
 ## Verify changes
 

@@ -25,7 +25,7 @@ Follow the [installation guide](https://design.pyahu.io/docs/#install-the-packag
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | Apply a brand without changing the controls | [Theme tokens](https://design.pyahu.io/docs/#customize-a-theme)                                     |
 | Search, sort and inspect rows               | [Directory demo](https://design.pyahu.io/lab/#console)                                              |
-| Connect a Next.js page to Spring Boot       | [Pyahu Initializer guide](https://initializer.pyahu.io/guides/nextjs/)                              |
+| Connect a Next.js page to Spring Boot       | [Pyahu Next.js guide](https://guides.pyahu.io/guides/nextjs/)                                       |
 | Choose a package or inspect its types       | [Component catalog](https://design.pyahu.io/catalog.json)                                           |
 | Work with a coding agent                    | [Agent skill](skills/pyahu-design-system/SKILL.md) and [llms.txt](https://design.pyahu.io/llms.txt) |
 

@@ -78,7 +78,7 @@ writeFileSync(
     "",
     "## Guides",
     "- [Adoption and usage](/docs/)",
-    "- [Next.js and Spring Boot](https://initializer.pyahu.io/guides/nextjs/)",
+    "- [Next.js and Spring Boot](https://guides.pyahu.io/guides/nextjs/)",
     "- [Reference portal](/lab/#portal)",
     "- [Application patterns](/lab/#patterns)",
     "- [Component catalog](/catalog.json)",

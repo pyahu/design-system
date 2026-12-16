@@ -13,7 +13,7 @@ npm install "$base/pyahu-tokens-0.3.1.tgz" \
   "$base/pyahu-react-0.3.1.tgz"
 ```
 
-For plain HTML or the [Next.js starter](https://initializer.pyahu.io/guides/nextjs/), use the [standalone CSS](/pyahu.css). It includes page, card, badge and button styles. The starter already contains it.
+For plain HTML or the [Next.js starter](https://guides.pyahu.io/guides/nextjs/), use the [standalone CSS](/pyahu.css). It includes page, card, badge and button styles. The starter already contains it.
 
 ## Render a screen
 

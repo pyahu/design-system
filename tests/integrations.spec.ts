@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 async function open(page: Page, key: string) {
-  await page.goto("/#components/" + key);
+  await page.goto("/lab/#components/" + key);
   await expect(
     page.locator('[data-example="' + key + '"] h2').first(),
   ).toBeVisible();
@@ -153,7 +153,7 @@ for (const theme of ["dark", "light"]) {
     "all integration demos fit small screens and pass axe in " + theme,
     async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 820 });
-      await page.goto("/#components");
+      await page.goto("/lab/#components");
       if (theme === "light")
         await page
           .getByRole("button", { name: "Switch to light theme" })

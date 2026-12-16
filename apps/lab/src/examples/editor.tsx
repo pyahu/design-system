@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { RichTextEditor, type JSONContent } from "@pyahu/react/editor";
+import { RichTextEditor, type JSONContent } from "@pyahu/editor";
 import { CopyButton } from "@pyahu/react";
 const initial: JSONContent = {
   type: "doc",

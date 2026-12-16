@@ -5,3 +5,8 @@ test-results/
 *.tsbuildinfo
 .DS_Store
 .env*
+apps/lab/public/catalog.json
+apps/lab/public/llms.txt
+apps/lab/public/pyahu.tokens.json
+apps/lab/public/pyahu.css
+packages/*/LICENSE

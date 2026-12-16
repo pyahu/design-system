@@ -783,3 +783,21 @@ main:has(.examples-nav a, .catalog .sample:not([hidden])) .catalog-empty {
 .catalog .reference {
   margin-top: auto;
 }
+
+@media (min-width: 741px) and (max-width: 980px) {
+  header .container {
+    gap: 16px;
+  }
+  header nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 420px) {
+  header nav {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  header nav a {
+    font-size: 0.8125rem;
+  }
+}

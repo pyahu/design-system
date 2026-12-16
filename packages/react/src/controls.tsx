@@ -1,4 +1,5 @@
 "use client";
+import { useField, type FieldProps } from "./field.js";
 import {
   useId,
   useRef,
@@ -38,44 +39,13 @@ export function Button({
   );
 }
 
-type FieldProps = { label: string; hint?: string; error?: string };
-function useField({
-  label,
-  hint,
-  error,
-  id,
-  "aria-describedby": description,
-}: FieldProps & { id?: string; "aria-describedby"?: string }) {
-  const unique = useId();
-  const controlId = id ?? unique;
-  const noteId = controlId + "-note";
-  const note = error || hint;
-  return {
-    label: <label htmlFor={controlId}>{label}</label>,
-    control: {
-      id: controlId,
-      ...(error ? { "aria-invalid": true as const } : {}),
-      "aria-describedby":
-        classes(description, note ? noteId : undefined) || undefined,
-    },
-    note: note && (
-      <span
-        className={error ? "py-error" : "py-hint"}
-        id={noteId}
-        role={error ? "alert" : undefined}
-      >
-        {note}
-      </span>
-    ),
-  };
-}
-
 export function TextField(props: ComponentProps<"input"> & FieldProps) {
   const { label, hint, error, className, ...input } = props;
   const field = useField({
     label,
     hint,
     error,
+    required: input.required,
     id: input.id,
     "aria-describedby": input["aria-describedby"],
   });
@@ -98,6 +68,7 @@ export function Select(props: ComponentProps<"select"> & FieldProps) {
     label,
     hint,
     error,
+    required: select.required,
     id: select.id,
     "aria-describedby": select["aria-describedby"],
   });
@@ -120,6 +91,7 @@ export function TextArea(props: ComponentProps<"textarea"> & FieldProps) {
     label,
     hint,
     error,
+    required: textarea.required,
     id: textarea.id,
     "aria-describedby": textarea["aria-describedby"],
   });

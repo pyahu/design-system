@@ -6,7 +6,7 @@ const examples = import.meta.glob<string>("./examples/*.tsx", {
   query: "?raw",
   import: "default",
 });
-const types = import.meta.glob<string>("../../../packages/react/dist/*.d.ts", {
+const types = import.meta.glob<string>("../../../packages/*/dist/*.d.ts", {
   query: "?raw",
   import: "default",
 });
@@ -28,7 +28,11 @@ export function Reference({
       const names = module.split(" ");
       const files = await Promise.all(
         names.map((name) =>
-          types["../../../packages/react/dist/" + name + ".d.ts"](),
+          types[
+            Object.keys(types).find((path) =>
+              path.endsWith("/" + name + ".d.ts"),
+            ) ?? ""
+          ](),
         ),
       );
       const source = example

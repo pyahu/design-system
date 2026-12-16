@@ -1,34 +1,42 @@
 "use client";
 import { Combobox as Base } from "@base-ui/react/combobox";
-import { useId, useRef } from "react";
+import { useRef, type Ref } from "react";
+import { useField, type FieldProps } from "./field.js";
 
-type Props = {
-  label: string;
+type Props = FieldProps & {
+  id?: string;
+  ref?: Ref<HTMLInputElement>;
+  onBlur?: () => void;
+  onSearch?: (value: string) => void;
+  busyLabel?: string;
+  "aria-describedby"?: string;
   emptyLabel: string;
   toggleLabel: string;
   items: readonly string[];
   name?: string;
   disabled?: boolean;
 } & (
-  | {
-      multiple: true;
-      value: string[];
-      onChange: (items: string[]) => void;
-      removeLabel: (item: string) => string;
-    }
-  | {
-      multiple?: false;
-      value: string | null;
-      onChange: (item: string | null) => void;
-    }
-);
+    | {
+        multiple: true;
+        value: string[];
+        onChange: (items: string[]) => void;
+        removeLabel: (item: string) => string;
+      }
+    | {
+        multiple?: false;
+        value: string | null;
+        onChange: (item: string | null) => void;
+      }
+  );
 
 export function Combobox(props: Props) {
-  const id = useId();
+  const field = useField(props);
   const container = useRef<HTMLDivElement>(null);
   return (
     <Base.Root<string, boolean>
       name={props.name}
+      onInputValueChange={props.onSearch}
+      required={props.required}
       disabled={props.disabled}
       items={props.items}
       multiple={props.multiple}
@@ -40,7 +48,7 @@ export function Combobox(props: Props) {
       }}
     >
       <div ref={container} className="py-field">
-        <label htmlFor={id}>{props.label}</label>
+        {field.label}
         <Base.InputGroup className="py-control py-combo">
           {props.multiple && (
             <Base.Chips className="py-chips">
@@ -52,18 +60,38 @@ export function Combobox(props: Props) {
                   </Base.ChipRemove>
                 </Base.Chip>
               ))}
-              <Base.Input id={id} />
+              <Base.Input
+                {...field.control}
+                ref={props.ref}
+                aria-required={props.required}
+                aria-busy={!!props.busyLabel}
+                onBlur={props.onBlur}
+              />
             </Base.Chips>
           )}
-          {!props.multiple && <Base.Input id={id} />}
+          {!props.multiple && (
+            <Base.Input
+              {...field.control}
+              ref={props.ref}
+              aria-required={props.required}
+              aria-busy={!!props.busyLabel}
+              onBlur={props.onBlur}
+            />
+          )}
           <Base.Trigger aria-label={props.toggleLabel}>
             <span className="py-chevron" />
           </Base.Trigger>
         </Base.InputGroup>
+        {field.note}
+        {props.busyLabel && (
+          <span className="py-hint" role="status">
+            {props.busyLabel}
+          </span>
+        )}
         <Base.Portal container={container}>
           <Base.Positioner className="py-combo-position" sideOffset={5}>
             <Base.Popup className="py-options">
-              <Base.Empty>{props.emptyLabel}</Base.Empty>
+              {!props.busyLabel && <Base.Empty>{props.emptyLabel}</Base.Empty>}
               <Base.List>
                 {(item: string) => (
                   <Base.Item key={item} value={item}>

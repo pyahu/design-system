@@ -2,3 +2,6 @@ dist
 package-lock.json
 test-results
 playwright-report
+apps/lab/public/catalog.json
+apps/lab/public/pyahu.tokens.json
+apps/lab/public/pyahu.css

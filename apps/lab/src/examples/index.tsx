@@ -18,6 +18,7 @@ import "./examples.css";
 const examples = [
   {
     id: "combobox",
+    entry: "@pyahu/react/combobox",
     label: "Combobox",
     icon: ListFilter,
     library: "Base UI",
@@ -27,6 +28,7 @@ const examples = [
   },
   {
     id: "charts",
+    entry: "@pyahu/charts",
     guide:
       "Keep units in the series label and provide a table for exact values. Use the arrow keys to inspect points.",
     label: "Charts",
@@ -36,6 +38,7 @@ const examples = [
   },
   {
     id: "calendar",
+    entry: "@pyahu/calendar",
     guide:
       "Use the arrow keys to move and Enter to select. Pass locale and weekStartsOn for your audience.",
     label: "Calendar",
@@ -45,6 +48,7 @@ const examples = [
   },
   {
     id: "form",
+    entry: "@pyahu/forms",
     guide:
       "Keep field values after a failed submit. Try taken@example.com to see a simulated server error.",
     label: "Forms",
@@ -54,6 +58,7 @@ const examples = [
   },
   {
     id: "virtual",
+    entry: "@pyahu/data/virtual",
     guide:
       "Use stable keys and a meaningful list label. Tab to the list and scroll with Page Down.",
     label: "Virtual list",
@@ -63,6 +68,7 @@ const examples = [
   },
   {
     id: "notifications",
+    entry: "@pyahu/react/notifications",
     guide:
       "Provide an alternative way to undo important actions after a toast expires.",
     label: "Notifications",
@@ -72,6 +78,7 @@ const examples = [
   },
   {
     id: "sortable",
+    entry: "@pyahu/react/sortable",
     guide:
       "Use Space to pick up, arrows to move and Escape to cancel. Keep the move buttons for touch users.",
     label: "Drag and drop",
@@ -81,6 +88,7 @@ const examples = [
   },
   {
     id: "editor",
+    entry: "@pyahu/editor",
     guide:
       "Keep the draft as JSON. Use a new key to reset the editor when switching documents.",
     label: "Text editor",
@@ -144,7 +152,7 @@ export function Examples({
           guide={active.guide}
         />
         <div className="example-import">
-          <code>@pyahu/react/{active.id}</code>
+          <code>{active.entry}</code>
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, TextField, Select, InlineNotice } from "@pyahu/react";
-import { useZodForm, z } from "@pyahu/react/form";
+import { useZodForm, z } from "@pyahu/forms";
 const schema = z.object({
   email: z.string().trim().pipe(z.email("Enter a valid email address.")),
   role: z.enum(["Viewer", "Editor"]),

@@ -13,7 +13,7 @@ async function checkAccessibility(page: Page) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/lab/");
   await expect(page.getByRole("article")).toHaveCount(6);
 });
 
@@ -238,7 +238,7 @@ test("gallery supports keyboard choices, visible error states and safe confirmat
 });
 
 test("console keeps details reachable on small screens", async ({ page }) => {
-  await page.goto("/#console");
+  await page.goto("/lab/#console");
   for (const width of [320, 375, 740, 768, 1024]) {
     await page.setViewportSize({ width, height: 800 });
     await expect(page.getByRole("table")).toBeVisible();
@@ -293,7 +293,7 @@ test("exported CSS scopes plain HTML controls and preserves sibling theme", asyn
 test("menu, tooltip, popover and commands work without a mouse", async ({
   page,
 }) => {
-  await page.goto("/#components");
+  await page.goto("/lab/#components");
   const trigger = page.getByRole("button", { name: "Set label" });
   await trigger.focus();
   await page.keyboard.press("ArrowDown");
@@ -336,7 +336,7 @@ test("menu, tooltip, popover and commands work without a mouse", async ({
 test("single selects reserve space for the chevron and keep native keyboard controls", async ({
   page,
 }) => {
-  await page.goto("/#console");
+  await page.goto("/lab/#console");
   const field = page.getByLabel("Environment");
   await expect(field).toHaveCSS("padding-inline-end", "40px");
   await expect(field).toHaveCSS("background-position", /100% - 12px/);
@@ -356,7 +356,7 @@ test("single selects reserve space for the chevron and keep native keyboard cont
 test("red preset previews neutral surfaces, can be cancelled and persists across modes", async ({
   page,
 }) => {
-  await page.goto("/#console");
+  await page.goto("/lab/#console");
   const appearance = page.getByRole("button", { name: "Appearance" });
   const body = page.locator("body");
   await appearance.click();
@@ -447,7 +447,7 @@ test("custom gradients change with the brand and export as a complete theme", as
 test("directory sorts numbers and resets pagination when a name filter changes", async ({
   page,
 }) => {
-  await page.goto("/#console");
+  await page.goto("/lab/#console");
   const cpu = page.getByRole("columnheader", { name: "CPU" });
   await cpu.getByRole("button").click();
   await expect(cpu).toHaveAttribute("aria-sort", "descending");
@@ -469,7 +469,7 @@ test("directory sorts numbers and resets pagination when a name filter changes",
 });
 
 test("command palette follows the active keyboard option", async ({ page }) => {
-  await page.goto("/#components");
+  await page.goto("/lab/#components");
   await page.getByRole("button", { name: "Go to page" }).click();
   await page.keyboard.type("zzz");
   await expect(page.getByText("No matching pages")).toBeVisible();

@@ -2,7 +2,7 @@
 import { useEditor, EditorContent, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import type { JSONContent } from "@tiptap/core";
-import { Button } from "./controls.js";
+import { Button } from "@pyahu/react";
 
 export type { JSONContent } from "@tiptap/core";
 type Labels = {

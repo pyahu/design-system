@@ -1,7 +1,7 @@
+import { pack, manifests } from "./pack.mjs";
 import { execFileSync, spawn } from "node:child_process";
 import {
   mkdtempSync,
-  readFileSync,
   writeFileSync,
   cpSync,
   existsSync,
@@ -22,20 +22,12 @@ const exec = (file, args, cwd = root) =>
   execFileSync(file, args, { cwd, env, stdio: "inherit" });
 let server, browser;
 try {
-  const packages = ["tokens", "css", "react"];
-  exec(
-    "npm",
-    [
-      "pack",
-      "--silent",
-      "--pack-destination",
-      root,
-      ...packages.flatMap((k) => ["-w", "@pyahu/" + k]),
-    ],
-    process.cwd(),
-  );
-  const manifest = (k) =>
-    JSON.parse(readFileSync("packages/" + k + "/package.json", "utf8"));
+  const packages = Object.keys(manifests);
+  const manifest = (name) => manifests[name];
+  const files = pack(root);
+  const archives = (names) =>
+    names.map((name) => "./" + files["@pyahu/" + name].filename);
+  const core = ["tokens", "css", "react"];
   writeFileSync(
     join(root, "package.json"),
     JSON.stringify({ private: true, type: "module" }),
@@ -46,13 +38,32 @@ try {
     "--ignore-scripts",
     "--no-fund",
     "--no-audit",
-    ...packages.map((k) => "./pyahu-" + k + "-" + manifest(k).version + ".tgz"),
+    ...archives(core),
     "react@19.3.1",
     "react-dom@19.3.1",
     "@types/react@19.3.4",
     "@types/react-dom@19",
     "next@16.5.2",
     "@tanstack/react-query@5.108.7",
+  ]);
+  for (const name of [
+    "recharts",
+    "@tiptap/core",
+    "@daypicker/react",
+    "@tanstack/react-table",
+    "react-hook-form",
+  ])
+    assert(
+      !existsSync(join(root, "node_modules", name)),
+      name + " leaked into the core install",
+    );
+  exec("npm", [
+    "install",
+    "--prefer-offline",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund",
+    ...archives(packages.filter((name) => !core.includes(name))),
   ]);
   for (const name of packages) {
     for (const entry of Object.values(manifest(name).exports)) {
@@ -69,9 +80,13 @@ try {
     join(root, "index.html"),
     '<script type="module" src="/entry.tsx"></script>',
   );
-  const imports = Object.keys(manifest("react").exports)
-    .filter((x) => x !== ".")
-    .map((x) => '()=>import("@pyahu/react' + x.slice(1) + '")');
+  const imports = packages
+    .filter((name) => !core.includes(name) || name === "react")
+    .flatMap((name) =>
+      Object.keys(manifest(name).exports)
+        .filter((x) => x !== "." || name !== "react")
+        .map((x) => '()=>import("@pyahu/' + name + x.slice(1) + '")'),
+    );
   writeFileSync(
     join(root, "entry.tsx"),
     'import {Button} from "@pyahu/react";import "@pyahu/css/styles.css";console.log(Button,[' +

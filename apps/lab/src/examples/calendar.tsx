@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@pyahu/react";
-import { Calendar, type DateRange } from "@pyahu/react/calendar";
+import { Calendar, type DateRange } from "@pyahu/calendar";
 const date = new Intl.DateTimeFormat("en", { dateStyle: "medium" });
 export default function CalendarDemo() {
   const [range, setRange] = useState<DateRange>();

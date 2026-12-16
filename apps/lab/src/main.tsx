@@ -19,6 +19,7 @@ import {
 import "@pyahu/css/styles.css";
 import "./lab.css";
 
+const Patterns = lazy(() => import("./patterns"));
 const ConsoleDemo = lazy(() => import("./console"));
 const Components = lazy(() => import("./catalog"));
 
@@ -47,6 +48,7 @@ function App() {
   const [route, setRoute] = useState(location.hash);
   const componentView =
     route === "#components" || route.startsWith("#components/");
+  const patternView = route === "#patterns";
   const consoleView = route.startsWith("#console");
   useEffect(() => {
     const navigate = () => setRoute(location.hash);
@@ -87,7 +89,11 @@ function App() {
       </button>
       <header>
         <div className="container">
-          <a className="logo" href="#projects">
+          <a
+            className="logo"
+            href="/"
+            aria-label="Pyahu UI Lab · Design System home"
+          >
             <img
               alt="Pyahu"
               width="100"
@@ -98,7 +104,11 @@ function App() {
           </a>
           <nav aria-label="Main">
             <a
-              aria-current={!consoleView && !componentView ? "page" : undefined}
+              aria-current={
+                !patternView && !consoleView && !componentView
+                  ? "page"
+                  : undefined
+              }
               href="#projects"
             >
               Projects
@@ -111,6 +121,9 @@ function App() {
               href="#components"
             >
               Components
+            </a>
+            <a href="#patterns" aria-current={patternView ? "page" : undefined}>
+              Patterns
             </a>
           </nav>
           <div className="tools">
@@ -158,7 +171,9 @@ function App() {
         )}
         <ViewBoundary route={route}>
           <Suspense fallback={<p role="status">Loading…</p>}>
-            {consoleView ? (
+            {patternView ? (
+              <Patterns />
+            ) : consoleView ? (
               <ConsoleDemo route={route} />
             ) : componentView ? (
               <Components route={route} />

@@ -1,3 +1,4 @@
+import { DataTable, useDataTable, type DataColumn } from "@pyahu/data";
 import { useMemo, useState } from "react";
 import {
   AppShell,
@@ -17,9 +18,6 @@ import {
   Progress,
   Select,
   Separator,
-  DataTable,
-  useDataTable,
-  type DataColumn,
   Tabs,
 } from "@pyahu/react";
 import {

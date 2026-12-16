@@ -1,7 +1,7 @@
 {
   "name": "@pyahu/tokens",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "exports": {
     "./tokens.css": "./tokens.css",
     "./theme": {
@@ -19,5 +19,12 @@
   ],
   "scripts": {
     "prepack": "cd ../.. && npm run export:tokens"
-  }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pyahu/design-system.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://design.pyahu.io/docs/"
 }

@@ -19,4 +19,4 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit firefox
       - run: npm run verify
       - run: npx playwright test --browser=webkit
-      - run: npx playwright test --browser=firefox tests/adoption.spec.ts tests/integrations.spec.ts
+      - run: npx playwright test --browser=firefox tests/adoption.spec.ts tests/integrations.spec.ts tests/site.spec.ts

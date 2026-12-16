@@ -1,3 +1,4 @@
+"use client";
 import {
   constructFilterFn,
   columnFilteringFeature,
@@ -16,7 +17,7 @@ import {
   type TableOptions,
   type ReactTable,
 } from "@tanstack/react-table";
-import { Table } from "./server.js";
+import { Table } from "@pyahu/react/server";
 
 const features = tableFeatures({
   columnFilteringFeature,

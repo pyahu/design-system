@@ -1,8 +1,8 @@
 import { Button, TextField } from "@pyahu/react";
 import { Card, Badge, Table } from "@pyahu/react/server";
 import { Queue } from "./queue";
-import { Calendar } from "@pyahu/react/calendar";
-import { RichTextEditor } from "@pyahu/react/editor";
+import { Calendar } from "@pyahu/calendar";
+import { RichTextEditor } from "@pyahu/editor";
 
 const services = ["Catalog", "Gateway", "Search", "Worker"];
 const size = 2;

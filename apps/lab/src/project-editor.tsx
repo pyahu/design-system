@@ -1,5 +1,5 @@
 import { Button, Dialog, TextField, Select } from "@pyahu/react";
-import { useZodForm, z } from "@pyahu/react/form";
+import { useZodForm, z } from "@pyahu/forms";
 import { type Project, statuses } from "./project";
 
 const status = z.enum(statuses);

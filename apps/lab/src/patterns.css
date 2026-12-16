@@ -1,0 +1,56 @@
+.patterns,
+.patterns form,
+.pattern-grid,
+.pattern-tools,
+.pattern-links {
+  display: grid;
+  gap: var(--py-space-5);
+  min-width: 0;
+}
+.patterns .intro {
+  margin: 0;
+}
+.patterns h2 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+.pattern-tools,
+.pattern-grid,
+.pattern-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pattern-tools {
+  max-width: 36rem;
+}
+.patterns .row {
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.pattern-links a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid var(--py-line);
+  border-radius: var(--py-corner);
+  padding: 1rem;
+  background: var(--py-panel);
+}
+.pattern-links svg {
+  flex: none;
+  color: var(--py-highlight);
+}
+.pattern-links svg:last-child {
+  margin-inline-start: auto;
+}
+.pattern-links a:hover {
+  border-color: var(--py-highlight);
+}
+@media (max-width: 720px) {
+  .pattern-grid,
+  .pattern-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pattern-tools {
+    gap: 8px;
+  }
+}

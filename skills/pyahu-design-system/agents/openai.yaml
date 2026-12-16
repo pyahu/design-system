@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pyahu Design System"
+  short_description: "Build accessible React screens with Pyahu components"
+  default_prompt: "Use $pyahu-design-system to build an accessible application screen with the existing Pyahu components."

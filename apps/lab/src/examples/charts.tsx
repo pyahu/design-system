@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@pyahu/react";
-import { TrendChart } from "@pyahu/react/charts";
+import { TrendChart } from "@pyahu/charts";
 import { ChartColumn, ChartLine } from "lucide-react";
 const points = [18, 32, 28, 47, 38, 51, 60, 44, 55, 72, 48, 66, 79, 91].map(
   (value, index) => ({ value, label: "May " + (index + 1) }),

@@ -4,10 +4,76 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Pyahu UI Lab</title>
+    <title>Pyahu Design System · React components and themes</title>
+    <meta
+      name="description"
+      content="Build accessible React screens with Pyahu components, theme tokens and live examples for forms, tables and dashboards."
+    />
+    <link rel="canonical" href="https://design.pyahu.io/" />
+    <meta property="og:title" content="Pyahu Design System" />
+    <meta
+      property="og:description"
+      content="React components, your colors. Try a live theme, explore complete workflows and copy working code."
+    />
+    <meta property="og:image" content="https://design.pyahu.io/social.png" />
+    <meta property="og:url" content="https://design.pyahu.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="py-canvas">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- HEADER -->
+    <main id="content">
+      <section class="hero wrap">
+        <div class="lead">
+          <span class="eyebrow">Pyahu Design System</span>
+          <h1>React components.<br /><em>Your colors.</em></h1>
+          <p>
+            Build forms, tables and dashboards with accessible controls. Set
+            your brand color once and preview both themes as you work.
+          </p>
+          <div class="links">
+            <a class="py-button py-button--primary" href="/docs/"
+              >Get started <span aria-hidden="true">→</span></a
+            >
+            <a class="py-button py-button--secondary" href="/lab/#components"
+              >Explore components</a
+            >
+          </div>
+        </div>
+        <div id="preview">
+          <noscript
+            >Open the <a href="/docs/">documentation</a> for code examples. The
+            live preview needs JavaScript.</noscript
+          >
+        </div>
+      </section>
+      <section class="wrap paths" aria-labelledby="guides">
+        <h2 id="guides">Build a screen</h2>
+        <div class="path-grid">
+          <a href="/lab/#patterns"
+            ><h3>Manage access <span aria-hidden="true">↗</span></h3>
+            <p>
+              Change roles, handle errors and review an activity log in English
+              or Portuguese.
+            </p></a
+          >
+          <a href="/lab/#console"
+            ><h3>Browse a directory <span aria-hidden="true">↗</span></h3>
+            <p>
+              Filter and sort records with TanStack Table. Open details without
+              losing your place.
+            </p></a
+          >
+          <a href="https://initializer.pyahu.io/guides/nextjs/"
+            ><h3>Start with Next.js <span aria-hidden="true">↗</span></h3>
+            <p>
+              Connect a server-rendered page to Spring Boot with the Pyahu
+              Initializer.
+            </p></a
+          >
+        </div>
+      </section>
+    </main>
+    <!-- FOOTER -->
+    <script type="module" src="/src/home.tsx"></script>
   </body>
 </html>

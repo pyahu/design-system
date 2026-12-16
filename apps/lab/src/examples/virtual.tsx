@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Button, Badge } from "@pyahu/react";
-import { VirtualList, type VirtualListHandle } from "@pyahu/react/virtual";
+import { VirtualList, type VirtualListHandle } from "@pyahu/data/virtual";
 const builds = Array.from({ length: 10000 }, (_, i) => ({
   id: i + 1,
   name: ["Gateway", "Catalog", "Notifications", "Search"][i % 4],

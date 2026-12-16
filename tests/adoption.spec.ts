@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 test("incompatible storage stays untouched until explicitly replaced", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/lab/");
   await page.evaluate(() => {
     localStorage.setItem("pyahu.lab.projects.v1", "{}");
     localStorage.setItem("pyahu.lab.preferences.v1", '{"theme":"bad"}');
@@ -21,7 +21,7 @@ test("incompatible storage stays untouched until explicitly replaced", async ({
 });
 test("failed downloads keep navigation available", async ({ page }) => {
   await page.route("**/assets/charts-*.js", (r) => r.abort());
-  await page.goto("/#components/charts");
+  await page.goto("/lab/#components/charts");
   await expect(page.getByText("Reload page")).toBeVisible();
   await page.getByRole("link", { name: "Projects", exact: true }).click();
   await expect(page.getByRole("article")).toHaveCount(6);
@@ -29,7 +29,7 @@ test("failed downloads keep navigation available", async ({ page }) => {
 test("find components, inspect types and return to the original link", async ({
   page,
 }) => {
-  await page.goto("/#components");
+  await page.goto("/lab/#components");
   const search = page.getByLabel("Find a component");
   await search.fill("Badge");
   await expect(page.locator(".sample:visible")).toHaveCount(1);
@@ -42,7 +42,7 @@ test("find components, inspect types and return to the original link", async ({
   await expect(page.locator("main h1")).toBeFocused();
   await page.getByText("Code and API").click();
   await expect(page.locator(".reference pre").first()).toContainText(
-    "@pyahu/react/charts",
+    "@pyahu/charts",
   );
   await page.goBack();
   await expect(charts).toBeFocused();
@@ -50,7 +50,7 @@ test("find components, inspect types and return to the original link", async ({
 test("search, select several options, change language and review a local file", async ({
   page,
 }) => {
-  await page.goto("/#components/combobox");
+  await page.goto("/lab/#components/combobox");
   const input = page.getByRole("combobox", {
     name: "Applications",
     exact: true,
@@ -83,7 +83,7 @@ test("search, select several options, change language and review a local file", 
 test("async form keeps input and focuses a simulated server error", async ({
   page,
 }) => {
-  await page.goto("/#components/form");
+  await page.goto("/lab/#components/form");
   const field = page.getByLabel("Email address");
   await field.fill("taken@example.com");
   await page.getByText("Preview invitation", { exact: true }).click();
@@ -102,7 +102,7 @@ test("theme and control geometry remain stable", async ({
   browserName,
 }) => {
   test.skip(browserName !== "chromium", "Reference images use Chromium.");
-  await page.goto("/#components");
+  await page.goto("/lab/#components");
   await page.locator("progress").first().waitFor();
   // Fixed dimensions and empty labels isolate geometry from system font rendering.
   await page.evaluate(() => {

@@ -310,3 +310,7 @@
 .py-chip {
   max-width: 100%;
 }
+
+.py-combo:has(input[aria-invalid="true"]) {
+  border-color: var(--py-danger);
+}

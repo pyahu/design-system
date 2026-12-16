@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Table } from "./server.js";
+import { Table } from "@pyahu/react/server";
 
 export type ChartPoint = { label: string; value: number };
 export function TrendChart({

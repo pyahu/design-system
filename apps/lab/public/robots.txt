@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://design.pyahu.io/sitemap.xml

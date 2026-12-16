@@ -1,5 +1,6 @@
 @import "@pyahu/tokens/tokens.css";
 @import "./application.css";
+@import "./portal.css";
 
 .py-button,
 .py-control,

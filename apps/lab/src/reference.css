@@ -1,0 +1,25 @@
+.reference {
+  margin-top: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.reference summary {
+  cursor: pointer;
+  color: var(--py-highlight);
+  padding-block: 10px;
+  font-weight: 500;
+}
+.reference pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 400 0.82rem/1.6 var(--py-mono);
+  background: var(--py-subtle);
+  border-radius: var(--py-corner);
+  padding: 14px;
+  max-height: 24rem;
+  overflow: auto;
+}
+.reference p {
+  line-height: 1.55;
+  color: var(--py-muted);
+}

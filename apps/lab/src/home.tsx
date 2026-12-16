@@ -101,6 +101,6 @@ function Demo() {
     </div>
   );
 }
-if (/^#(projects|components|patterns|console)(\/|$)/.test(location.hash))
+if (/^#(projects|components|patterns|console|portal)(\/|$)/.test(location.hash))
   location.replace("/lab/" + location.hash);
 createRoot(document.getElementById("preview")!).render(<Demo />);

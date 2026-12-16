@@ -100,6 +100,7 @@ export function DataState({
     | "empty"
     | "error"
     | "denied"
+    | "expired"
     | "stale"
     | "unknown"
     | "unsupported";

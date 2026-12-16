@@ -185,6 +185,11 @@ try {
   await refresh.click();
   await expect(p.getByText("Queue empty")).toBeVisible();
   await expect(queue.getByRole("alert")).toHaveCount(0);
+  await p.goto(url + "/portal");
+  await expect(p.getByRole("navigation", { name: "Workspace" })).toBeVisible();
+  await p.getByRole("button", { name: "Applications" }).press("Enter");
+  await p.getByRole("menuitem", { name: "Directory" }).press("Enter");
+  await expect(p.getByRole("button", { name: "Search" })).toBeVisible();
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

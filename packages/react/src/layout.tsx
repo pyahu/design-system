@@ -1,3 +1,4 @@
+import { initials } from "./initials.js";
 import type { ReactNode, ComponentProps } from "react";
 
 export function Card({
@@ -28,13 +29,16 @@ export function PageHeader({
 }
 export function AppShell({
   sidebar,
+  toolbar,
   children,
 }: {
   sidebar: ReactNode;
+  toolbar?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <div className="py-shell">
+      {toolbar && <div className="py-shell-toolbar">{toolbar}</div>}
       <aside className="py-sidebar">{sidebar}</aside>
       <div className="py-content">{children}</div>
     </div>
@@ -88,17 +92,7 @@ export function Breadcrumbs({
 export function Avatar({ name, src }: { name: string; src?: string }) {
   return (
     <span className="py-avatar" role="img" aria-label={name}>
-      {src ? (
-        <img src={src} alt="" />
-      ) : (
-        name
-          .trim()
-          .split(/\s+/)
-          .slice(0, 2)
-          .map((word) => word.charAt(0))
-          .join("")
-          .toUpperCase()
-      )}
+      {src ? <img src={src} alt="" /> : initials(name)}
     </span>
   );
 }

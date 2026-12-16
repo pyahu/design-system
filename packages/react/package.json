@@ -1,7 +1,7 @@
 {
   "name": "@pyahu/react",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "exports": {
     ".": {
@@ -13,6 +13,11 @@
       "types": "./dist/server.d.ts",
       "development": "./src/server.tsx",
       "import": "./dist/server.js"
+    },
+    "./portal": {
+      "types": "./dist/portal.d.ts",
+      "development": "./src/portal.tsx",
+      "import": "./dist/portal.js"
     },
     "./notifications": {
       "types": "./dist/notifications.d.ts",

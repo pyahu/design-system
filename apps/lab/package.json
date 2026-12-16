@@ -1,7 +1,7 @@
 {
   "name": "@pyahu/lab",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,17 +9,17 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@pyahu/css": "0.2.0",
-    "@pyahu/react": "0.2.0",
+    "@pyahu/css": "0.3.0",
+    "@pyahu/react": "0.3.0",
     "lucide-react": "1.92.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "@pyahu/tokens": "0.2.0",
-    "@pyahu/charts": "0.2.0",
-    "@pyahu/calendar": "0.2.0",
-    "@pyahu/forms": "0.2.0",
-    "@pyahu/editor": "0.2.0",
-    "@pyahu/data": "0.2.0"
+    "@pyahu/tokens": "0.3.0",
+    "@pyahu/charts": "0.3.0",
+    "@pyahu/calendar": "0.3.0",
+    "@pyahu/forms": "0.3.0",
+    "@pyahu/editor": "0.3.0",
+    "@pyahu/data": "0.3.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "6.3.1",

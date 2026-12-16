@@ -10,6 +10,7 @@ import {
   SquarePen,
   ChevronLeft,
   ListFilter,
+  PanelsTopLeft,
 } from "lucide-react";
 import { Card } from "@pyahu/react";
 import "@pyahu/css/integrations.css";
@@ -107,6 +108,26 @@ export function Examples({
   const active = examples.find((item) => route === "#components/" + item.id);
   const links = (
     <nav className="examples-nav" aria-label="Integrations">
+      {route === "#components" &&
+        [
+          "Portal",
+          "AppShell",
+          "Sidebar",
+          "AppSwitcher",
+          "OrganizationSwitcher",
+          "UserMenu",
+          "Breadcrumbs",
+          "NotificationCenter",
+          "PermissionDenied",
+          "SessionExpired",
+        ].some((name) =>
+          name.toLowerCase().includes(query.replaceAll(" ", "")),
+        ) && (
+          <a href="#portal">
+            <PanelsTopLeft aria-hidden="true" />
+            Portal controls
+          </a>
+        )}
       {examples
         .filter((x) =>
           (x.label + " " + x.library + " " + x.guide)

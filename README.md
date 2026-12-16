@@ -2,7 +2,7 @@
 
 React 19 components, CSS and design tokens for web applications. Start with a card and a form, or explore complete screens for project management, access control and reporting. Use your own brand colors, typography and theme.
 
-[Documentation](https://design.pyahu.io/docs/) · [Live components](https://design.pyahu.io/lab/#components) · [Application patterns](https://design.pyahu.io/lab/#patterns) · [Releases](https://github.com/pyahu/design-system/releases)
+[Documentation](https://design.pyahu.io/docs/) · [Live components](https://design.pyahu.io/lab/#components) · [Reference portal](https://design.pyahu.io/lab/#portal) · [Application patterns](https://design.pyahu.io/lab/#patterns) · [Releases](https://github.com/pyahu/design-system/releases)
 
 ## Try it locally
 

@@ -1,0 +1,91 @@
+.py-shell-toolbar {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: var(--py-space-2);
+  flex-wrap: wrap;
+  min-width: 0;
+  padding-block-end: var(--py-space-3);
+  border-block-end: 1px solid var(--py-line);
+}
+.py-portal-trigger {
+  padding: 4px 8px;
+  min-width: var(--py-control-height);
+  max-width: 100%;
+}
+.py-org-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.py-portal-trigger[data-state="open"] {
+  background: var(--py-tint);
+  color: var(--py-highlight);
+}
+.py-portal-trigger :is(svg, .py-chevron) {
+  flex: none;
+}
+.py-portal-menu [role="menuitemradio"],
+.py-portal-menu [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: var(--py-space-2);
+  color: var(--py-text);
+  padding: 10px 12px;
+  border-radius: var(--py-corner);
+  text-decoration: none;
+  cursor: pointer;
+}
+.py-portal-menu
+  :is([aria-current], [data-state="checked"], [data-highlighted]) {
+  color: var(--py-highlight);
+  background: var(--py-tint);
+}
+.py-user-name {
+  font-weight: 600;
+  padding: 8px 12px;
+  border-block-end: 1px solid var(--py-line);
+}
+.py-unread {
+  color: var(--py-on-action);
+  background: var(--py-action);
+  border-radius: 1em;
+  font-size: 0.8125rem;
+  padding: 1px 6px;
+}
+.py-inbox {
+  list-style: none;
+  padding: 0;
+}
+.py-inbox li {
+  border-block-start: 1px solid var(--py-line);
+  padding-block: var(--py-space-4);
+}
+.py-inbox p {
+  color: var(--py-muted);
+  margin-block: 4px;
+}
+.py-inbox .py-button {
+  margin-block-start: 4px;
+}
+.py-inbox [aria-disabled="true"] {
+  color: var(--py-muted);
+  cursor: default;
+}
+.py-sidebar-links .py-sidebar-toggle {
+  display: none;
+}
+@media (max-width: 900px) {
+  .py-sidebar-links .py-sidebar-toggle {
+    display: inline-flex;
+  }
+  .py-sidebar-toggle[aria-expanded="false"] + div {
+    display: none;
+  }
+  .py-sidebar-toggle[aria-expanded="true"] + div {
+    margin-block-start: var(--py-space-2);
+  }
+  .py-sidebar-toggle[aria-expanded="true"] .py-chevron {
+    transform: rotate(225deg);
+  }
+}

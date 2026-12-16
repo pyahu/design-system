@@ -7,10 +7,10 @@ Start with one screen and keep your router, authentication and service clients. 
 Use React 19 and React DOM 19. The packages are distributed as versioned archives through [GitHub Releases](https://github.com/pyahu/design-system/releases). Install the matching archives together. The release manifest lists their SHA-256 checksums.
 
 ```sh
-base=https://github.com/pyahu/design-system/releases/download/v0.2.0
-npm install "$base/pyahu-tokens-0.2.0.tgz" \
-  "$base/pyahu-css-0.2.0.tgz" \
-  "$base/pyahu-react-0.2.0.tgz"
+base=https://github.com/pyahu/design-system/releases/download/v0.3.0
+npm install "$base/pyahu-tokens-0.3.0.tgz" \
+  "$base/pyahu-css-0.3.0.tgz" \
+  "$base/pyahu-react-0.3.0.tgz"
 ```
 
 For plain HTML or the [Next.js starter](https://initializer.pyahu.io/guides/nextjs/), use the [standalone CSS](/pyahu.css). It includes page, card, badge and button styles. The starter already contains it.
@@ -64,7 +64,7 @@ Use `neutral` for black and white surfaces or `gradient` to tint the background.
 
 ## Choose an integration
 
-Load `@pyahu/css/integrations.css` on routes using these controls. For an optional package, install its archive from the same release. For example, run `npm install "$base/pyahu-charts-0.2.0.tgz"` after installing the core.
+Load `@pyahu/css/integrations.css` on routes using these controls. For an optional package, install its archive from the same release. For example, run `npm install "$base/pyahu-charts-0.3.0.tgz"` after installing the core.
 
 - [Forms](/lab/#components/form) use `@pyahu/forms` with React Hook Form and Zod. Connect server errors to the field, keep the value and return focus.
 - [Search and multiple selection](/lab/#components/combobox) use `@pyahu/react/combobox` with Base UI. Prefer a native Select for short lists.
@@ -73,6 +73,35 @@ Load `@pyahu/css/integrations.css` on routes using these controls. For an option
 - [Calendars](/lab/#components/calendar) use `@pyahu/calendar` with React DayPicker. Pass the locale and start of the week.
 - [Rich text](/lab/#components/editor) uses `@pyahu/editor` with Tiptap. Keep drafts in the host app.
 - [Notifications](/lab/#components/notifications) and [drag and drop](/lab/#components/sortable) are in `@pyahu/react/notifications` and `@pyahu/react/sortable`. Keep undo and move actions available by keyboard.
+
+## Build a portal
+
+[Try the portal](/lab/#portal). Mark an order as shipped, then open notifications. Switch to Harbor Studio and open Billing to see a permission error. In the account menu, change language or simulate an expired session. Restarting clears the sample data.
+
+Use `AppShell` and `Breadcrumbs` from `@pyahu/react/server` for layout. Pass the toolbar and sidebar as slots. Import interactive controls from `@pyahu/react/portal` inside a client component.
+
+```tsx
+"use client";
+import { Sidebar } from "@pyahu/react/portal";
+
+export function WorkspaceNav({ path }: { path: string }) {
+  return (
+    <Sidebar
+      label="Workspace"
+      toggleLabel="Menu"
+      current={path}
+      items={[
+        { label: "Overview", href: "/" },
+        { label: "Orders", href: "/orders" },
+      ]}
+    />
+  );
+}
+```
+
+Share the same links with `AppSwitcher`. The host supplies the active organization, user actions, translations and unread count label. Scope notifications by organization and clear private state when the session ends. Show `PermissionDenied` for missing access and `SessionExpired` when the user needs to sign in again.
+
+The [complete example](https://github.com/pyahu/design-system/blob/main/apps/lab/src/portal.tsx) simulates both states in memory. A real application must check the session and permissions on its server.
 
 ## Build a workflow
 

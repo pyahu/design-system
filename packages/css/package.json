@@ -1,13 +1,13 @@
 {
   "name": "@pyahu/css",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "exports": {
     "./styles.css": "./styles.css",
     "./integrations.css": "./integrations.css"
   },
   "dependencies": {
-    "@pyahu/tokens": "0.2.0"
+    "@pyahu/tokens": "0.3.0"
   },
   "license": "MIT",
   "repository": {

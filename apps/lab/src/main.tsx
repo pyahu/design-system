@@ -19,6 +19,7 @@ import {
 import "@pyahu/css/styles.css";
 import "./lab.css";
 
+const Portal = lazy(() => import("./portal"));
 const Patterns = lazy(() => import("./patterns"));
 const ConsoleDemo = lazy(() => import("./console"));
 const Components = lazy(() => import("./catalog"));
@@ -48,6 +49,7 @@ function App() {
   const [route, setRoute] = useState(location.hash);
   const componentView =
     route === "#components" || route.startsWith("#components/");
+  const portalView = route === "#portal" || route.startsWith("#portal/");
   const patternView = route === "#patterns";
   const consoleView = route.startsWith("#console");
   useEffect(() => {
@@ -105,7 +107,7 @@ function App() {
           <nav aria-label="Main">
             <a
               aria-current={
-                !patternView && !consoleView && !componentView
+                !portalView && !patternView && !consoleView && !componentView
                   ? "page"
                   : undefined
               }
@@ -124,6 +126,9 @@ function App() {
             </a>
             <a href="#patterns" aria-current={patternView ? "page" : undefined}>
               Patterns
+            </a>
+            <a href="#portal" aria-current={portalView ? "page" : undefined}>
+              Portal
             </a>
           </nav>
           <div className="tools">
@@ -151,7 +156,13 @@ function App() {
       <main
         id="main"
         tabIndex={-1}
-        className={consoleView ? "container console-view" : "container"}
+        className={
+          portalView
+            ? "container portal-view"
+            : consoleView
+              ? "container console-view"
+              : "container"
+        }
       >
         {(projectError || prefError) && (
           <p role="alert">
@@ -171,7 +182,9 @@ function App() {
         )}
         <ViewBoundary route={route}>
           <Suspense fallback={<p role="status">Loading…</p>}>
-            {patternView ? (
+            {portalView ? (
+              <Portal route={route} />
+            ) : patternView ? (
               <Patterns />
             ) : consoleView ? (
               <ConsoleDemo route={route} />

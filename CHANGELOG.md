@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Add [portal controls](https://design.pyahu.io/docs/#build-a-portal) in `@pyahu/react/portal` for responsive navigation, app and organization selection, user actions, notifications and access states.
+- Add an optional toolbar to `AppShell` and an expired state to `DataState`. Update the CSS, tokens and React packages together.
+- Try the [reference portal](https://design.pyahu.io/lab/#portal) in English or Portuguese.
+
 ## 0.2.0
 
 - Separate optional chart, calendar, forms, data and editor packages. Follow the [migration guide](https://design.pyahu.io/docs/#extend-and-upgrade) before upgrading from 0.1.

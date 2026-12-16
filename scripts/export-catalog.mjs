@@ -35,16 +35,21 @@ const modules = entries.map(({ name, file, source }) => {
     .sort();
   const example = file.split("/").pop().split(".")[0];
   const route =
-    example === "table"
-      ? "#console"
-      : ["index", "server", "theme"].includes(example)
-        ? "#components"
-        : "#components/" + example;
+    example === "portal"
+      ? "#portal"
+      : example === "table"
+        ? "#console"
+        : ["index", "server", "theme"].includes(example)
+          ? "#components"
+          : "#components/" + example;
   return { name, exports: names, source, demo: "/lab/" + route };
 });
 const catalog = {
   routes: [
     "/lab/#projects",
+    "/lab/#portal",
+    "/lab/#portal/orders",
+    "/lab/#portal/billing",
     "/lab/#patterns",
     "/lab/#console",
     "/lab/#console/releases",
@@ -74,6 +79,7 @@ writeFileSync(
     "## Guides",
     "- [Adoption and usage](/docs/)",
     "- [Next.js and Spring Boot](https://initializer.pyahu.io/guides/nextjs/)",
+    "- [Reference portal](/lab/#portal)",
     "- [Application patterns](/lab/#patterns)",
     "- [Component catalog](/catalog.json)",
     "- [Coding agent skill](https://github.com/pyahu/design-system/tree/main/skills/pyahu-design-system)",

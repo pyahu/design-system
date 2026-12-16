@@ -1,11 +1,15 @@
+import "./reference.css";
 import { useState } from "react";
 import { CopyButton } from "@pyahu/react";
 
 // Use the running examples and published declarations as the single source.
-const examples = import.meta.glob<string>("./examples/*.tsx", {
-  query: "?raw",
-  import: "default",
-});
+const examples = import.meta.glob<string>(
+  ["./examples/*.tsx", "./portal.tsx"],
+  {
+    query: "?raw",
+    import: "default",
+  },
+);
 const types = import.meta.glob<string>("../../../packages/*/dist/*.d.ts", {
   query: "?raw",
   import: "default",
@@ -25,7 +29,8 @@ export function Reference({
   async function load() {
     if (text) return;
     try {
-      const names = module.split(" ");
+      const names =
+        module === "portal" ? ["portal", "layout"] : module.split(" ");
       const files = await Promise.all(
         names.map((name) =>
           types[
@@ -36,7 +41,11 @@ export function Reference({
         ),
       );
       const source = example
-        ? await examples["./examples/" + module + ".tsx"]()
+        ? await examples[
+            module === "portal"
+              ? "./portal.tsx"
+              : "./examples/" + module + ".tsx"
+          ]()
         : "";
       setSource(source);
       setText(files.join("\n"));

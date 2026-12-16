@@ -1,7 +1,7 @@
 {
   "name": "@pyahu/editor",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "exports": {
     ".": {
@@ -24,7 +24,7 @@
     "@tiptap/pm": "3.35.2",
     "@tiptap/react": "3.35.2",
     "@tiptap/starter-kit": "3.35.2",
-    "@pyahu/react": "0.2.0"
+    "@pyahu/react": "0.3.0"
   },
   "license": "MIT",
   "repository": {

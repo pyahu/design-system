@@ -98,3 +98,20 @@ test("scoped roles, server errors, profile and translated audit log", async ({
   );
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
+
+test.describe("Static lab index", () => {
+  test.use({ javaScriptEnabled: false });
+  test("every catalog route has a destination before React loads", async ({
+    page,
+    request,
+  }) => {
+    const catalog = await (await request.get("/catalog.json")).json();
+    await page.goto("/lab/#components");
+    for (const route of catalog.routes) {
+      const id = route.split("#")[1];
+      await expect(page.locator(`[id="${id}"]`)).toBeVisible();
+    }
+    await page.getByRole("link", { name: "Access and profile forms" }).click();
+    await expect(page.locator("#build-a-workflow")).toBeVisible();
+  });
+});

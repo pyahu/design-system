@@ -28,6 +28,20 @@ function guide() {
     "</article>"
   );
 }
+function moduleLinks() {
+  const {
+    modules,
+  }: { modules: { name: string; source: string; demo: string }[] } = JSON.parse(
+    readFileSync(resolve("public/catalog.json"), "utf8"),
+  );
+  return modules
+    .map(({ name, source, demo }) => {
+      const id = demo.split("#")[1];
+      const anchor = id.startsWith("components/") ? ` id="${id}"` : "";
+      return `<li${anchor}><a href="https://github.com/pyahu/design-system/blob/main/${source}">${name}</a></li>`;
+    })
+    .join("");
+}
 export default defineConfig({
   plugins: [
     react(),
@@ -37,6 +51,7 @@ export default defineConfig({
         return html
           .replace("<!-- HEADER -->", header)
           .replace("<!-- FOOTER -->", footer)
+          .replace("<!-- MODULES -->", moduleLinks)
           .replace("<!-- GUIDE -->", guide);
       },
     },

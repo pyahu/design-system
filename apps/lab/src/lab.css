@@ -801,3 +801,16 @@ main:has(.examples-nav a, .catalog .sample:not([hidden])) .catalog-empty {
     font-size: 0.8125rem;
   }
 }
+
+.lab-index {
+  max-width: 46rem;
+  padding: 1.5rem;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.lab-index a {
+  text-decoration: underline;
+}
+.lab-index h2 {
+  margin-top: 1em;
+}

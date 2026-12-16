@@ -7,10 +7,10 @@ Start with one screen and keep your router, authentication and service clients. 
 Use React 19 and React DOM 19. The packages are distributed as versioned archives through [GitHub Releases](https://github.com/pyahu/design-system/releases). Install the matching archives together. The release manifest lists their SHA-256 checksums.
 
 ```sh
-base=https://github.com/pyahu/design-system/releases/download/v0.3.0
-npm install "$base/pyahu-tokens-0.3.0.tgz" \
-  "$base/pyahu-css-0.3.0.tgz" \
-  "$base/pyahu-react-0.3.0.tgz"
+base=https://github.com/pyahu/design-system/releases/download/v0.3.1
+npm install "$base/pyahu-tokens-0.3.1.tgz" \
+  "$base/pyahu-css-0.3.1.tgz" \
+  "$base/pyahu-react-0.3.1.tgz"
 ```
 
 For plain HTML or the [Next.js starter](https://initializer.pyahu.io/guides/nextjs/), use the [standalone CSS](/pyahu.css). It includes page, card, badge and button styles. The starter already contains it.
@@ -64,7 +64,7 @@ Use `neutral` for black and white surfaces or `gradient` to tint the background.
 
 ## Choose an integration
 
-Load `@pyahu/css/integrations.css` on routes using these controls. For an optional package, install its archive from the same release. For example, run `npm install "$base/pyahu-charts-0.3.0.tgz"` after installing the core.
+Load `@pyahu/css/integrations.css` on routes using these controls. For an optional package, install its archive from the same release. For example, run `npm install "$base/pyahu-charts-0.3.1.tgz"` after installing the core.
 
 - [Forms](/lab/#components/form) use `@pyahu/forms` with React Hook Form and Zod. Connect server errors to the field, keep the value and return focus.
 - [Search and multiple selection](/lab/#components/combobox) use `@pyahu/react/combobox` with Base UI. Prefer a native Select for short lists.

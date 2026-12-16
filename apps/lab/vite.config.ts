@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, defaultClientConditions } from "vite";
 import react from "@vitejs/plugin-react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -45,6 +45,13 @@ function moduleLinks() {
 export default defineConfig({
   plugins: [
     react(),
+    {
+      name: "pyahu-workspace-sources",
+      apply: "serve",
+      config: () => ({
+        resolve: { conditions: ["pyahu-source", ...defaultClientConditions] },
+      }),
+    },
     {
       name: "pyahu-guides",
       transformIndexHtml(html) {

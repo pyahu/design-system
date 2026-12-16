@@ -1,12 +1,12 @@
 {
   "name": "@pyahu/calendar",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "module",
   "exports": {
     ".": {
       "types": "./dist/calendar.d.ts",
-      "development": "./src/calendar.tsx",
+      "pyahu-source": "./src/calendar.tsx",
       "import": "./dist/calendar.js"
     }
   },

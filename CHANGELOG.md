@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Use compiled JavaScript in development and production. This fixes loading components in Next.js with Turbopack. Only the local lab opts into TypeScript sources.
+
 ## 0.3.0
 
 - Add [portal controls](https://design.pyahu.io/docs/#build-a-portal) in `@pyahu/react/portal` for responsive navigation, app and organization selection, user actions, notifications and access states.

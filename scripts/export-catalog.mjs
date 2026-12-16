@@ -11,8 +11,8 @@ const entries = Object.entries(manifests).flatMap(([name, pkg]) =>
       {
         name: pkg.name + subpath.slice(1),
         file,
-        source: entry.development
-          ? "packages/" + name + "/" + entry.development.slice(2)
+        source: entry["pyahu-source"]
+          ? "packages/" + name + "/" + entry["pyahu-source"].slice(2)
           : file.replace(".d.ts", ".js"),
       },
     ];

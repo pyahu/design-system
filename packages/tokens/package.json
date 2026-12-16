@@ -1,7 +1,7 @@
 {
   "name": "@pyahu/tokens",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.3.1",
   "exports": {
     "./tokens.css": "./tokens.css",
     "./theme": {

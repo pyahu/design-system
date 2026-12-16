@@ -1,12 +1,12 @@
 {
   "name": "@pyahu/charts",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "module",
   "exports": {
     ".": {
       "types": "./dist/charts.d.ts",
-      "development": "./src/charts.tsx",
+      "pyahu-source": "./src/charts.tsx",
       "import": "./dist/charts.js"
     }
   },
@@ -22,7 +22,7 @@
   "dependencies": {
     "react-is": "19.3.1",
     "recharts": "3.11.3",
-    "@pyahu/react": "0.3.0"
+    "@pyahu/react": "0.3.1"
   },
   "license": "MIT",
   "repository": {

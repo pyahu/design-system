@@ -1,37 +1,37 @@
 {
   "name": "@pyahu/react",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "module",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "development": "./src/index.tsx",
+      "pyahu-source": "./src/index.tsx",
       "import": "./dist/index.js"
     },
     "./server": {
       "types": "./dist/server.d.ts",
-      "development": "./src/server.tsx",
+      "pyahu-source": "./src/server.tsx",
       "import": "./dist/server.js"
     },
     "./portal": {
       "types": "./dist/portal.d.ts",
-      "development": "./src/portal.tsx",
+      "pyahu-source": "./src/portal.tsx",
       "import": "./dist/portal.js"
     },
     "./notifications": {
       "types": "./dist/notifications.d.ts",
-      "development": "./src/notifications.tsx",
+      "pyahu-source": "./src/notifications.tsx",
       "import": "./dist/notifications.js"
     },
     "./sortable": {
       "types": "./dist/sortable.d.ts",
-      "development": "./src/sortable.tsx",
+      "pyahu-source": "./src/sortable.tsx",
       "import": "./dist/sortable.js"
     },
     "./combobox": {
       "types": "./dist/combobox.d.ts",
-      "development": "./src/combobox.tsx",
+      "pyahu-source": "./src/combobox.tsx",
       "import": "./dist/combobox.js"
     }
   },

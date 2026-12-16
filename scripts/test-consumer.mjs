@@ -46,6 +46,17 @@ try {
     "next@16.5.2",
     "@tanstack/react-query@5.108.7",
   ]);
+  const entries = Object.keys(manifest("react").exports).map((entry) =>
+    entry.replace(/^\./, "@pyahu/react"),
+  );
+  exec(process.execPath, [
+    "--conditions=development",
+    "--input-type=module",
+    "--eval",
+    `for (const name of ${JSON.stringify(entries)}) {
+      if (!import.meta.resolve(name).endsWith(".js")) throw new Error(name + " must resolve to JavaScript");
+    }`,
+  ]);
   for (const name of [
     "recharts",
     "@tiptap/core",
